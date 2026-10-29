@@ -1,5 +1,5 @@
 public enum special{
-    HYDROSTRIKE ("Hydrostrike", 12);
+    HYDROSTRIKE ("Hydro strike", 12);
 
     private final String attackDescription;
     private final int specialDamage; // Inkapsling

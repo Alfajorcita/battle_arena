@@ -31,11 +31,11 @@ public abstract class Character {
 
 
     public void attack(Character target) {
-        int damage = (int) (Math.random() * 11) + 5;
-        target.setHealth(target.getHealth() - damage);
+        int attackDamage = (int) (Math.random() * 11) + 5; //Eller om varje karaktär får köra override och tillämpa den själv?
+        target.setHealth(target.getHealth() - attackDamage);
 
         System.out.println(getName() + " attacks "
-                + target.getName() + " with " + damage + " damage");
+                + target.getName() + " with " + attackDamage + " damage");
     }
 
     public abstract void specialAttack(Character target);
