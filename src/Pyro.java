@@ -7,5 +7,3 @@ public class Pyro extends Character {
         }
 
     }
-
-
