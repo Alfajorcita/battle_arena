@@ -1,10 +1,12 @@
-public enum special{
+package Main;
+
+public enum Ability {
     HYDROSTRIKE ("Hydro strike", 12);
 
     private final String attackDescription;
     private final int specialDamage; // Inkapsling
 
-    special(String attackDescription, int specialDamage) {
+    Ability(String attackDescription, int specialDamage) {
         this.attackDescription = attackDescription;
         this.specialDamage = specialDamage;
     }
