@@ -32,13 +32,18 @@ public abstract class Character {
       return maxDamage;
    }
 
-   public abstract int attack();
+   public abstract int attack();//
+   //vi behöver inte att den här metoden är abstrakt.
+   // Vi deklarerar den en gång och sedan ärver subklasserna den.
+   //för att alla karaktärer implementerar det på samma sätt.
 
-   public abstract boolean isAlive();
+   public abstract boolean isAlive();//samma här
 
+   public abstract void SpecialAbility();//ja, den här metoden måste vara abstrakt
 
-   //public void SpecialAbility()
-      //aktiveras när ett vilkor uppfyllt. vi funderar lite på
+   public abstract void specialAbility();
+
+   //aktiveras när ett vilkor uppfyllt. vi funderar lite på
 
 }
 
