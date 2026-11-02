@@ -28,7 +28,7 @@ public abstract class Character {
       return maxDamage;
    }
 
-   //public void attack()
+   public abstract void attack()
 
      //public boolean is Alive()
    //if(HP>0){
