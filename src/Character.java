@@ -32,19 +32,31 @@ public abstract class Character {
       return maxDamage;
    }
 
-   public abstract int attack();//
-   //vi behöver inte att den här metoden är abstrakt.
-   // Vi deklarerar den en gång och sedan ärver subklasserna den.
-   //för att alla karaktärer implementerar det på samma sätt.
+   public int attack() {
+      int damage = random.nextInt(getMinDamage(), getMaxDamage() + 1);
+      System.out.println(getName() + " attacks with " + damage + " damage");
+      return damage;
+   }
 
-   public abstract boolean isAlive();//samma här
+   public int takeDamage(int damage) {
+      hp = hp - damage;
 
-   public abstract void SpecialAbility();//ja, den här metoden måste vara abstrakt
+      if (hp < 0) {
+         hp = 0;
+      }
+      return hp;
+   }
 
-   public abstract void specialAbility();
+   public boolean isAlive() {
+      if (hp > 0) {
+         return true;
+      }
+      return false;
+   }
 
-   //aktiveras när ett vilkor uppfyllt. vi funderar lite på
+   public abstract int SpecialAbility();
 
+   public abstract int specialAbility();
 }
 
 
