@@ -1,7 +1,7 @@
 
-public class Pyro extends Character {
+public class Fire extends Character {
 
-    public Pyro() {
+    public Fire() {
         super("Pyro", 100, 5, 15);
     }
 
