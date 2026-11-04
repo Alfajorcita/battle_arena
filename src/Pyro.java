@@ -6,17 +6,18 @@ public class Pyro extends Character {
     }
 
     @Override
-    public int attack() {
-        int damage = random.nextInt(getMinDamage(), getMaxDamage() + 1);
-        System.out.println(getName() + " attacks with " + damage + " damage");
-        return damage;
+    public int SpecialAbility() {
+        return 0;
     }
 
-    public boolean isAlive() {
-        if (getHp() > 0) {
-            return true;
+    @Override
+    public int specialAbility() {
+        int damage = attack() * 3;
+        System.out.println(getName() + " uses special ability!");
+        return damage;
         }
-        return false;
-    }
+
+
 }
+
 
