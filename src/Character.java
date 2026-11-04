@@ -54,8 +54,6 @@ public abstract class Character {
       return false;
    }
 
-   public abstract int SpecialAbility();
-
    public abstract int specialAbility();
 }
 
