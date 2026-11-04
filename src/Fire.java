@@ -9,7 +9,7 @@ public class Fire extends Character {
     @Override
     public int specialAbility() {
         int damage = attack() * 3;
-        System.out.println(getName() + " uses special ability!");
+        System.out.println(getName() + " unleashes a Fireball!");
         return damage;
         }
 
