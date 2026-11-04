@@ -5,10 +5,6 @@ public class Fire extends Character {
         super("Pyro", 100, 5, 15);
     }
 
-    @Override
-    public int SpecialAbility() {
-        return 0;
-    }
 
     @Override
     public int specialAbility() {
