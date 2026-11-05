@@ -1,21 +1,30 @@
 package Main;
 
 public enum Ability {
-    HYDROSTRIKE ("Hydro strike", 12);
+    HEALING ("Healing tide", 7,4);
 
-    private final String attackDescription;
-    private final int specialDamage; // Inkapsling
+    private final String abilityName;
+    private final int MAX_Effect;
+    private final int MIN_Effect;
 
-    Ability(String attackDescription, int specialDamage) {
-        this.attackDescription = attackDescription;
-        this.specialDamage = specialDamage;
+    // Inkapsling
+
+
+    Ability(String abilityName, int MAX_Effect, int MIN_Effect) {
+        this.abilityName = abilityName;
+        this.MAX_Effect = MAX_Effect;
+        this.MIN_Effect = MIN_Effect;
     }
 
-    public int getSpecialDamage() {
-        return specialDamage;
+    public String getAbilityName() {
+        return abilityName;
     }
 
-    public String attackDescription() {
-        return attackDescription;
+    public int getMAX_Effect() {
+        return MAX_Effect;
+    }
+
+    public int getMIN_Effect() {
+        return MIN_Effect;
     }
 }
