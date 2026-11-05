@@ -60,23 +60,7 @@ public abstract class Character {
         return hp;
     }
 
-/*
-    public void takeDamage(int damage){
-        sethp() = gethp() - damage;
-        if (gethp() < BattleService.MIN_HP){
-            sethp(); = BattleService.MIN_HP;
-        }
 
- */
     public abstract int specialAbility();
 
-
-
 }
-
-
-
-
-//aktiveras när ett vilkor uppfyllt. vi funderar lite på
-
-//}
