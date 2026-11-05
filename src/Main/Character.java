@@ -1,7 +1,7 @@
 package Main;
 
 public abstract class Character {
-    private static String name;
+    private String name;
     private int hp;
     private int minDamage;
     private int maxDamage;
@@ -29,15 +29,20 @@ public abstract class Character {
         return maxDamage;
     }
 
-    public abstract int attack();
+    public abstract int attack(Character attacker, Character defender);
 
-    public abstract void specialAbility();
+    public abstract int specialAbility(Character attacker, Character defender, int damage);
 
-    public boolean isAlave(){
-        if (hp <0){
-            return false;
+    public boolean isAlive(){
+        return hp > 0;
+    }
+
+    public int takeDamage(int damage){
+        hp = hp - damage;
+        if (hp < 0){
+            hp = 0;
         }
-        return true;
+        return hp;
     }
 
 
