@@ -4,7 +4,6 @@ import Main.Ability;
 import Main.Water;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,13 +22,14 @@ public class WaterTest {
     }
 
     @Test
-    @DisplayName("When HP <=20, special ability is activated")
-    void specialAbilityShouldActivateWhenHpIs20OrLess() {
-        coral.setHP(20);
+    void specialAbilityShouldNotHealAboveMaxHP() {
+        Water coral = new Water();
+        coral.sethp(83);
 
-        int damage = coral.specialAbility();
+        int returnedhp = coral.specialAbility();
 
-        assertEquals(Ability.HYDROSTRIKE.getSpecialDamage(), damage);
+        assertEquals(85, coral.gethp());
+        assertEquals(85, returnedhp);
     }
 
 }
