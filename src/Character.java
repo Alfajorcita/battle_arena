@@ -34,7 +34,7 @@ public abstract class Character {
 
    public int attack() {
       int damage = random.nextInt(getMinDamage(), getMaxDamage() + 1);
-      System.out.println(getName() + " attacks with " + damage + " damage");
+      System.out.println(name + " attacks with " + damage + " damage");
       return damage;
    }
 
@@ -54,7 +54,7 @@ public abstract class Character {
       return false;
    }
 
-   public abstract int specialAbility();
+   public abstract void specialAbility();
 
 
 }
