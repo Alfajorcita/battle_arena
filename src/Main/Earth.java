@@ -5,7 +5,7 @@ public class Earth extends Character {
         super(name, hp, minDamage, maxDamage);
     }
 
-// Earth-karaktär: Terra Stonebreaker, 90 HP, Attack (Rock Bash) 10-15 damage, Defend (Earth Absorb) 5-10 HP
+// Earth-character: Terra Stonebreaker, 90 HP, Attack (Rock Bash) 10-15 damage, Defend (Earth Absorb) 5-10 HP
 
     @Override
     public int attack(Character attacker, Character defender) {
