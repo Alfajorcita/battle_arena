@@ -38,10 +38,6 @@ public abstract class Character {
       return damage;
       }
 
-      //int damage = random.nextInt(getMinDamage(), getMaxDamage() + 1);
-      //System.out.println(name + " attacks with " + damage + " damage");
-      //return damage;
-
 
    public int takeDamage(int damage) {
       hp = hp - damage;
