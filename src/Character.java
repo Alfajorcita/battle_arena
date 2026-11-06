@@ -1,13 +1,17 @@
+import java.util.Random;
+
 public abstract class Character {
 
    private String name;
-   private int HP;
+   private int hp;
    private int minDamage;
    private int maxDamage;
 
-   public Character(String name, int HP, int minDamage, int maxDamage) {
+   Random random = new Random();
+
+   public Character(String name, int hp, int minDamage, int maxDamage) {
       this.name = name;
-      this.HP = HP;
+      this.hp = hp;
       this.minDamage = minDamage;
       this.maxDamage = maxDamage;
    }
@@ -16,8 +20,8 @@ public abstract class Character {
       return name;
    }
 
-   public int getHP() {
-      return HP;
+   public int getHp() {
+      return hp;
    }
 
    public int getMinDamage() {
@@ -28,18 +32,34 @@ public abstract class Character {
       return maxDamage;
    }
 
-   //public void attack()
 
-     //public boolean is Alive()
-   //if(HP>0){
-      //return false
+   public int attack() {
+      int damage = random.nextInt(minDamage, maxDamage + 1);
+      return damage;
+      }
+
+
+   public int takeDamage(int damage) {
+      hp = hp - damage;
+
+      if (hp < 0) {
+         hp = 0;
+      }
+      return hp;
    }
-      //return true
 
-   //public void SpecialAbility()
-      //aktiveras när ett vilkor uppfyllt. vi funderar lite på
+   public boolean isAlive() {
+      if (hp > 0) {
+         return true;
+      }
+      return false;
+   }
 
-//}
+   public abstract void specialAbility();
+
+
+}
+
 
 
 
