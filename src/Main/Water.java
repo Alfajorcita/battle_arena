@@ -11,8 +11,8 @@ public class Water extends Character {
 
     @Override
     public int specialAbility() {
-        int healAmount = random.nextInt(Ability.HEALING.getMIN_Effect(), Ability.HEALING.getMAX_Effect() + 1);
-        int hp = gethp() + healAmount;
+        int healAmount = random.nextInt(4, 2 + 1);
+        int hp = getHp() + healAmount;
 
         if (hp > START_HP) {
             hp = START_HP;
@@ -20,7 +20,7 @@ public class Water extends Character {
 
         sethp(hp);
         System.out.println(getName() + " uses special ability: Healing Tide and restores her HP with " + healAmount + " HP!");
-        System.out.println(getName() + " HP: " + gethp());
+        System.out.println(getName() + " HP: " + hp);
 
         return hp;
     }

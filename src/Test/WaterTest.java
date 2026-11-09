@@ -28,7 +28,7 @@ public class WaterTest {
 
         int returnedhp = coral.specialAbility();
 
-        assertEquals(85, coral.gethp());
+        assertEquals(85, coral.getHp());
         assertEquals(85, returnedhp);
     }
 

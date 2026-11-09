@@ -9,7 +9,6 @@ public abstract class Character {
     private int minDamage;
     private int maxDamage;
 
-
     Random random = new Random();
 
 
@@ -24,16 +23,8 @@ public abstract class Character {
         return name;
     }
 
-    public int gethp() {
+    public int getHp() {
         return hp;
-    }
-
-    public int getMinDamage() {
-        return minDamage;
-    }
-
-    public int getMaxDamage() {
-        return maxDamage;
     }
 
     public void sethp(int hp) {
@@ -42,13 +33,12 @@ public abstract class Character {
 
 
     public int attack() {
-        int damage = random.nextInt(getMinDamage(), getMaxDamage() + 1);
-        System.out.println(getName() + " attacks with " + damage + " damage");
+        int damage = random.nextInt(minDamage,maxDamage + 1);
         return damage;
     }
 
-        public boolean isAlive() { //Kontrollera om karaktären fortfarande lever
-            return gethp() > 0;
+    public boolean isAlive() { //Kontrollera om karaktären fortfarande lever
+            return hp > 0;
         }
 
     public int takeDamage(int damage) {
@@ -59,7 +49,6 @@ public abstract class Character {
         }
         return hp;
     }
-
 
     public abstract int specialAbility();
 
