@@ -1,7 +1,7 @@
 package Main;
 
 public enum Ability {
-    HEALING ("Healing tide", 7,4);
+    HEALING ("Healing tide", 5,2);
 
     private final String abilityName;
     private final int MAX_Effect;

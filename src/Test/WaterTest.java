@@ -7,30 +7,35 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+
 public class WaterTest {
 
     private Water coral;
 
     @BeforeEach
-    void setup(){
-        coral = new Water();
+    void setup() {
+        coral = new Water("Water", 85, 4, 15);
     }
 
     @AfterEach
-    void tearDown(){
+    void tearDown() {
         // tex rensa filer efter varje test case
     }
 
     @Test
     void specialAbilityShouldNotHealAboveMaxHP() {
-        Water coral = new Water();
-        coral.sethp(83);
+        coral.takeDamage(3);
 
-        int returnedhp = coral.specialAbility();
+        coral.specialAbility();
 
-        assertEquals(85, coral.gethp());
-        assertEquals(85, returnedhp);
+        assertEquals(85, coral.getHp());
+
     }
 
 }
+
+
+
+
+
 
