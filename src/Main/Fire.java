@@ -4,8 +4,9 @@ import java.util.Random;
 
 public class Fire extends Character {
 
-    public Fire() {
-        super("Pyro", 100, 5, 15);
+    public Fire(String name, int hp, int minDamage, int maxDamage) {
+        super(name, hp, minDamage, maxDamage);
+        this.fireEscapeActive = fireEscapeActive;
     }
 
     private boolean fireEscapeActive = false;

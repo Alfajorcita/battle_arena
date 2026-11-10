@@ -12,7 +12,7 @@ public class CharacterService {
 
     public void createCharacters(){//kanske by byter namn
         availableCharacters.add(new Earth("Terra", 90, 10, 15));
-        availableCharacters.add(new Fire("Pyro", 100, 5,15));
+        availableCharacters.add(new Fire("Pyro", 100, 5, 15));
         availableCharacters.add(new Water("Coral", 85, 4,12));
     }
 

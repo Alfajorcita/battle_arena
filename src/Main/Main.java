@@ -9,7 +9,7 @@ public class Main {
             UserService userService = new UserService();
 
             while (true) {
-                System.out.println("\n--- Game name ---");
+                System.out.println("\n--- Battle Arena: Elements ---");
                 System.out.println("1. Enter your battle alias");
                 System.out.println("2. Choose your character");
                 System.out.println("3. Quit game");

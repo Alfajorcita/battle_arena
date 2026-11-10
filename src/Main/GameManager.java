@@ -1,12 +1,8 @@
 package Main;
 
-import java.util.ArrayList;
-import java.util.Random;
 import java.util.Scanner;
 
 public class GameManager {
-    ArrayList<Character> characterList = new ArrayList<>();
-    static Random random = new Random();
 
     public static void chooseCharacter(Scanner scanner) {
         CharacterService characterService = new CharacterService();
@@ -22,7 +18,7 @@ public class GameManager {
             if (!scanner.hasNextInt()) {
                 System.out.println("Enter a number between 1 and 4.");
                 scanner.nextLine();
-                return;
+                continue;
             }
 
             int charChoice = scanner.nextInt();
@@ -72,7 +68,7 @@ public class GameManager {
             if (!scanner.hasNextInt()) {
                 System.out.println("Choose your move. Enter 1 or 2.");
                 scanner.nextLine();
-                return;
+                continue;
             }
 
             int menuChoice = scanner.nextInt();
@@ -95,6 +91,7 @@ public class GameManager {
         }
     }
 
+/* Flytta till annan klass -  Battle?
 
     public static void turnMenu(Scanner scanner) {
         while (true) {
@@ -124,6 +121,8 @@ public class GameManager {
             }
         }
     }
+
+ */
 
 }
 
