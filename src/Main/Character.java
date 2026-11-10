@@ -1,5 +1,7 @@
 package Main;
 
+import java.util.Random;
+
 public abstract class Character {
     private String name;
     private int hp;
@@ -29,9 +31,13 @@ public abstract class Character {
         return maxDamage;
     }
 
-    public abstract int attack(Character attacker, Character defender);
+    public int attack(){
+        Random random = new Random();
+        int damage = random.nextInt(minDamage, maxDamage + 1);
+        return damage;
+    }
 
-    public abstract int specialAbility(Character attacker, Character defender, int damage);
+    public abstract void specialAbility();
 
     public boolean isAlive(){
         return hp > 0;
@@ -44,8 +50,6 @@ public abstract class Character {
         }
         return hp;
     }
-
-
 
 }
 
