@@ -27,10 +27,6 @@ public abstract class Character {
         return hp;
     }
 
-    public void sethp(int hp) {
-        this.hp = hp;
-    }
-
 
     public int attack() {
         int damage = random.nextInt(minDamage,maxDamage + 1);
@@ -50,6 +46,6 @@ public abstract class Character {
         return hp;
     }
 
-    public abstract int specialAbility();
+    public abstract void specialAbility();
 
 }
