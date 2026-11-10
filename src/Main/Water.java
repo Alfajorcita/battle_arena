@@ -4,25 +4,23 @@ public class Water extends Character {
 
     private final static int START_HP = 85;
 
-    public Water() {
-        super("Coral", 85, 5, 16);
+    public Water(String name, int hp, int minDamage, int maxDamage) {
+        super(name, hp, minDamage, maxDamage);
     }
 
 
     @Override
-    public int specialAbility() {
-        int healAmount = random.nextInt(4, 2 + 1);
+    public void specialAbility() {
+        int healAmount = random.nextInt(3, 6 + 1);
         int hp = getHp() + healAmount;
 
         if (hp > START_HP) {
             hp = START_HP;
         }
-
-        sethp(hp);
+        takeDamage(getHp() - hp);
         System.out.println(getName() + " uses special ability: Healing Tide and restores her HP with " + healAmount + " HP!");
-        System.out.println(getName() + " HP: " + hp);
+        System.out.println(getName() + " current HP: " + hp);
 
-        return hp;
     }
 
 }
