@@ -1,3 +1,5 @@
+package Main;
+
 public enum SpecialAbility {
 
         FIRE_ESCAPE,
