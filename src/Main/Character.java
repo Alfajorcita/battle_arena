@@ -3,14 +3,10 @@ package Main;
 import java.util.Random;
 
 public abstract class Character {
-
     private String name;
     private int hp;
     private int minDamage;
     private int maxDamage;
-
-    Random random = new Random();
-
 
     public Character(String name, int hp, int minDamage, int maxDamage) {
         this.name = name;
@@ -27,25 +23,34 @@ public abstract class Character {
         return hp;
     }
 
+    public int getMinDamage() {
+        return minDamage;
+    }
 
-    public int attack() {
-        int damage = random.nextInt(minDamage,maxDamage + 1);
+    public int getMaxDamage() {
+        return maxDamage;
+    }
+
+    public int attack(){
+        Random random = new Random();
+        int damage = random.nextInt(minDamage, maxDamage + 1);
         return damage;
     }
 
-    public boolean isAlive() { //Kontrollera om karaktären fortfarande lever
-            return hp > 0;
-        }
+    public abstract void specialAbility();
 
-    public int takeDamage(int damage) {
+    public boolean isAlive(){
+        return hp > 0;
+    }
+
+    public int takeDamage(int damage){
         hp = hp - damage;
-
-        if (hp < 0) {
+        if (hp < 0){
             hp = 0;
         }
         return hp;
     }
 
-    public abstract void specialAbility();
-
 }
+
+
