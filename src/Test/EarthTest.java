@@ -13,53 +13,40 @@ public class EarthTest {
 
     @BeforeEach
     void setUp(){
-        terra = new Earth("Jord", 50, 10, 15);
+        terra = new Earth("Muddy", 50, 10, 15);
 
     }
 
     @Test
-    void specialAbilityShouldReduceIncomingDamageCorrectly(){
-        Character defender = new Earth("Mud", 50, 10, 15);
-        int incomingDamage = 20;
-
-        int finalDamage = terra.specialAbility(terra, defender, incomingDamage);
-
-        assertTrue(finalDamage >= 10, "Skadan borde vara minst 10 (20-10 block");
-        assertTrue(finalDamage <= 15, "Skadan borde vara högst 15 (10-5 block)");
-    }
-
-    @Test
-    void specialAbilityShouldReduceAttackerHpCorrectly(){
-        Character defender = new Earth("Fiende", 50, 10, 15);
-        int incomingDamage = 20;
+    void specialAbilityShouldReduceNextIncomingDamageCorrectly(){
         int startHp = terra.getHp();
+        int incomingDamage = 20;
 
-        int finalDamage = terra.specialAbility(terra, defender, incomingDamage);
+        terra.specialAbility();
 
-        assertEquals(startHp - finalDamage, terra.getHp(), "Terras HP uppdaterades inte korrekt efter skadan");
-    }
+        int remainingHp = terra.takeDamage(incomingDamage);
 
-
-    @Test
-     void attackShouldreturnRandomDamage(){
-        Character attacker = new Earth("jord", 50, 10, 15);
-        Character defender = new Earth("terra", 60, 10, 15);
-
-        int damage = terra.attack(terra, defender);
-
-        assertTrue(damage>=10);
-        assertTrue(damage<=15);
-        assertFalse(damage==0);
+        assertTrue(remainingHp >= 35 && remainingHp <= 40);
+        assertEquals(remainingHp, terra.getHp());
     }
 
     @Test
-    void defendShouldReturnRandomDamage(){
-        //skapa en random 5-10
+    void takeDamageWithoutShieldShouldDealFullDamage(){
+        int remainingHp = terra.takeDamage(20);
 
-        int defend = 5 + (int)(Math.random() * (10 - 5) + 1);
+        assertEquals(30, remainingHp);
+    }
 
-        assertTrue(defend<=10);
-        assertTrue(defend>=5);
+    @Test
+    void shieldShouldResetAfterTakingDamage() {
+        terra.specialAbility();
+        terra.takeDamage(20);
+
+        int hpAfterFirstHit = terra.getHp();
+
+        terra.takeDamage(10);
+
+        assertEquals(hpAfterFirstHit - 10, terra.getHp());
     }
 
 }
