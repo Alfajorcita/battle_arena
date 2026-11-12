@@ -1,22 +1,23 @@
 package Test;
 
-import Main.Water;
-import org.junit.jupiter.api.DisplayName;
+import Main.Earth;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CharacterTest {
 
+    private Character character;
 
     @Test
-    @DisplayName("Attack should return random damage between minDamage and maxDamage")
-    void attackShouldReturnRandomDamageWithinRange() {
-        Water water = new Water("TestCharacter", 85, 8, 14);
-       int damage=water.attack();
+    void takeDamageShouldReturnCorrectDamage() {
 
-        assertTrue(damage>=8);
-        assertTrue(damage<=14);
+        Earth earth = new Earth("Muddy", 50, 5, 10);
+
+        earth.takeDamage(10);
+
+        assertEquals(40, earth.getHp());
 
     }
+
 }

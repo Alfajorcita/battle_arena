@@ -12,6 +12,8 @@ public class Earth extends Character {
 
    @Override
     public void specialAbility() {
+
+       Random random = new Random();
        int defend = random.nextInt(6) + 5; // 5 - 10 damage
        this.shield = this.shield + defend;
 
@@ -26,7 +28,7 @@ public class Earth extends Character {
         }
         shield = 0;
 
-        System.out.println(getName() + " takes " + actualDamage + " damage!" );
+        System.out.println(getName() + " use Rock Bash and deals " + actualDamage + " damage!" );
 
         return super.takeDamage(actualDamage);
     }
