@@ -40,7 +40,6 @@ public class Battle {
 
             defender.takeDamage(damage);  // Apply damage
 
-
             System.out.println(currentPlayer.getName()
                     + " causes " + damage
                     + " damage. " + defender.getName() + " has "

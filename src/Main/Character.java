@@ -7,12 +7,14 @@ public abstract class Character {
     private int hp;
     private int minDamage;
     private int maxDamage;
+    protected Random random;
 
     public Character(String name, int hp, int minDamage, int maxDamage) {
         this.name = name;
         this.hp = hp;
         this.minDamage = minDamage;
         this.maxDamage = maxDamage;
+        this.random= new Random();
     }
 
     public String getName() {
@@ -32,7 +34,6 @@ public abstract class Character {
     }
 
     public int attack(){
-        Random random = new Random();
         int damage = random.nextInt(minDamage, maxDamage + 1);
         return damage;
     }
