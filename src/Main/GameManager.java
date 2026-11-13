@@ -5,8 +5,6 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class GameManager {
-    ArrayList<Character> characterList = new ArrayList<>();
-    static Random random = new Random();
 
     public static void chooseCharacter(Scanner scanner) {
         CharacterService characterService = new CharacterService();
