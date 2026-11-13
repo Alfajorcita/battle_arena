@@ -7,6 +7,7 @@ public abstract class Character {
     private int hp;
     private int minDamage;
     private int maxDamage;
+    protected Random random;
 
     public Character(String name, int hp, int minDamage, int maxDamage) {
         this.name = name;

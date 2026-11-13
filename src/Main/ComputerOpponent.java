@@ -16,14 +16,14 @@ public class ComputerOpponent {
         var available = characterService.getAvailableCharacters();
 
         if (available.isEmpty()) {
-            throw new IllegalStateException("Det finns inga karaktärer kvar att välja!");
+            throw new IllegalStateException("There is no character left to choose!");
         }
 
         int randomIndex = random.nextInt(available.size()); // tar fram en random index från storleken på listan
 
         this.character = available.remove(randomIndex); // hämtar och tar bort karaktären från listan så den är "låst" till datorn
 
-        return this.character;
+        return this.character;  // ändra variabelnamn och gör junittest för denna metod
     }
 
     public Character getCharacter() {
