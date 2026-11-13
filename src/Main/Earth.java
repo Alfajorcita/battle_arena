@@ -36,6 +36,6 @@ public class Earth extends Character {
 
         return finalDamage;
 
-    }
+    } //
 }
 
