@@ -17,7 +17,7 @@ public class Main {
                 if (!scanner.hasNextInt()) {
                     System.out.println("Invalid choice. Enter a number between 1 and 3. ");
                     scanner.nextLine();
-                    return;
+                    continue;
                 }
 
                 int choice = scanner.nextInt();
