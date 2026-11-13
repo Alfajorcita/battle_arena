@@ -8,8 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CharacterTest {
 
-    private Character character;
-
 
     @Test
     @DisplayName("Attack should return random damage between minDamage and maxDamage")
