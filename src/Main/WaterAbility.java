@@ -7,7 +7,6 @@ public enum WaterAbility {
     private final int Max_Effect;
     private final int Min_Effect;
 
-    // Inkapsling
 
 
     WaterAbility(String abilityName, int Max_Effect, int Min_Effect) {
