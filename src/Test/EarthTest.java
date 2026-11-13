@@ -1,6 +1,5 @@
 package Test;
 
-import Main.Character;
 import Main.Earth;
 
 import org.junit.jupiter.api.BeforeEach;
