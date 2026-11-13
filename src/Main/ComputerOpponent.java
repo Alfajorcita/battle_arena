@@ -19,16 +19,15 @@ public class ComputerOpponent {
             throw new IllegalStateException("There is no character left to choose!");
         }
 
-        int randomIndex = random.nextInt(available.size()); // tar fram en random index från storleken på listan
+        int randomIndex = random.nextInt(available.size());
 
-        this.character = available.remove(randomIndex); // hämtar och tar bort karaktären från listan så den är "låst" till datorn
+        this.character = available.remove(randomIndex);
 
-        return this.character;  // ändra variabelnamn och gör junittest för denna metod
+        return this.character;
     }
 
     public Character getCharacter() {
         return character;
     }
-
 
 }
