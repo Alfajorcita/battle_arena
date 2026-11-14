@@ -1,7 +1,5 @@
 package Main;
 
-import java.util.ArrayList;
-import java.util.Random;
 import java.util.Scanner;
 
 public class GameManager {
@@ -20,7 +18,7 @@ public class GameManager {
             if (!scanner.hasNextInt()) {
                 System.out.println("Enter a number between 1 and 4.");
                 scanner.nextLine();
-                return;
+                continue;
             }
 
             int charChoice = scanner.nextInt();
@@ -47,11 +45,11 @@ public class GameManager {
                 case 3:
                     charName = "Terra Stonebreaker";
                   //  characterService.getCharacter(2); <--  Behöver metod i characterService för att hämta karaktär
-                    System.out.println("You chose: " + charName);
+                    System.out.println("You chose: " + charName);  //Next: Computer chose XX (Återstående karaktär)
                     startGame(scanner);
                     //Terra
                     return;
-                case 4: // Tillbaka till huvudmenyn?
+                case 4: // Tillbaka till huvudmenyn
                     return;
                 default:
                     System.out.println("Invalid choice. Choose 1, 2, 3, or 4.");
@@ -70,7 +68,7 @@ public class GameManager {
             if (!scanner.hasNextInt()) {
                 System.out.println("Choose your move. Enter 1 or 2.");
                 scanner.nextLine();
-                return;
+                continue;
             }
 
             int menuChoice = scanner.nextInt();
@@ -79,7 +77,7 @@ public class GameManager {
             switch (menuChoice) {
                 case 1:
                     // Start battle, här ska det vara metod för nedräkning "3, 2, 1 Battle Starts now!" Få in thread
-                    //  Sedan metod för att hämta vem som börjar först och då börjar spelet
+                    //  Sedan metod för att hämta vem som börjar först och därefter metod för spelarens tur
 
                     return;
 
@@ -93,6 +91,8 @@ public class GameManager {
         }
     }
 
+
+    /* Flytta till annan klass?
 
     public static void turnMenu(Scanner scanner) {
         while (true) {
@@ -122,6 +122,8 @@ public class GameManager {
             }
         }
     }
+
+     */
 
 }
 
