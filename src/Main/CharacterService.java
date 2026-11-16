@@ -19,4 +19,18 @@ public class CharacterService {
     public ArrayList<Character> getAvailableCharacters() {
         return availableCharacters;
     }
+
+public Character selectCharacter(String name) {
+
+    for (Character character : availableCharacters) {
+
+        if (character.getName().equalsIgnoreCase(name)) {
+            availableCharacters.remove(character);
+            return character;
+        }
+    }
+
+    return null;
+}
+
 }
