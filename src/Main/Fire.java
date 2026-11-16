@@ -4,8 +4,8 @@ import java.util.Random;
 
 public class Fire extends Character {
 
-    public Fire() {
-        super("Pyro", 100, 5, 15);
+    public Fire(String name, int hp, int minDamage, int maxDamage) {
+        super(name, hp, minDamage, maxDamage);
     }
 
     private boolean fireEscapeActive = false;
@@ -39,13 +39,6 @@ public class Fire extends Character {
 
 }
 
-
-    //@Override
-    //public int specialAbility() {
-        //int damage = attack() * 3;
-        //System.out.println(getName() + " unleashes a Fireball!");
-        //return damage;
-        //}
 
 
 
