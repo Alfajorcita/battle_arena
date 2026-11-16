@@ -3,10 +3,12 @@ package Main;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.logging.Logger;
 
 public class GameManager {
     ArrayList<Character> characterList = new ArrayList<>();
     static Random random = new Random();
+    private static final Logger logger = Logger.getLogger(GameManager.class.getName());
 
     public static void chooseCharacter(Scanner scanner) {
         CharacterService characterService = new CharacterService();
@@ -33,7 +35,7 @@ public class GameManager {
                 case 1:
                     charName = "Pyro";
                   //  characterService.getCharacter(0); <-- Behöver metod i characterService för att hämta karaktär
-                    System.out.println("You chose: " + charName);
+                    logger.info("You chose: " + charName);
 
                     startGame(scanner);
                     //Pyro
@@ -41,7 +43,7 @@ public class GameManager {
                 case 2:
                     charName = "Coral Tideweaver";
                  //   characterService.getCharacter(1); <-- Behöver metod i characterService för att hämta karaktär
-                    System.out.println("You chose: " + charName);
+                    logger.info("You chose: " + charName);
 
                     startGame(scanner);
                     //Coral
@@ -49,14 +51,14 @@ public class GameManager {
                 case 3:
                     charName = "Terra Stonebreaker";
                   //  characterService.getCharacter(2); <--  Behöver metod i characterService för att hämta karaktär
-                    System.out.println("You chose: " + charName);
+                    logger.info("You chose: " + charName);
                     startGame(scanner);
                     //Terra
                     return;
                 case 4: // Tillbaka till huvudmenyn?
                     return;
                 default:
-                    System.out.println("Invalid choice. Choose 1, 2, 3, or 4.");
+                    logger.warning("Invalid choice. Enter a number between 1 and 4.");
             }
 
 
@@ -90,7 +92,7 @@ public class GameManager {
                     return;
 
                 default:
-                    System.out.println("Invalid choice. Choose 1 or 2.");
+                    logger.warning("Invalid choice. Enter 1 or 2.");
             }
         }
     }
@@ -102,7 +104,7 @@ public class GameManager {
             System.out.println("2. Special ability");
 
             if (!scanner.hasNextInt()) {
-                System.out.println("Enter a number between 1 and 2.");
+                System.out.println("Enter 1 or 2.");
                 scanner.nextLine();
                 return;
             }
@@ -120,7 +122,7 @@ public class GameManager {
                     return;
 
                 default:
-                    System.out.println("Invalid choice. Enter a number between 1 and 2.");
+                    logger.warning("Invalid choice. Enter 1 or 2.");
             }
         }
     }

@@ -1,7 +1,9 @@
 package Main;
 import java.util.Random;
+import java.util.logging.Logger;
 
 public class Battle {
+    private static final Logger logger = Logger.getLogger(Battle.class.getName());
 
     private Character participant;
     private Character opponent;
@@ -52,7 +54,8 @@ public class Battle {
             // Switch turns
             currentPlayer = defender;
         }
-        System.out.println(currentPlayer.getName() + " wins the battle!");
+        logger.info("Battle has ended.");
+        logger.info(currentPlayer.getName() + " wins the battle!");
     }
 }
 

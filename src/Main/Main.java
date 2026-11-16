@@ -1,8 +1,12 @@
 package Main;
 
 import java.util.Scanner;
+import java.util.logging.Logger;
 
 public class Main {
+
+    private static final Logger logger = Logger.getLogger(Main.class.getName());
+
     static void main(String[] args) {
 
             Scanner scanner = new Scanner(System.in);
@@ -15,7 +19,7 @@ public class Main {
                 System.out.println("3. Quit game");
 
                 if (!scanner.hasNextInt()) {
-                    System.out.println("Invalid choice. Enter a number between 1 and 3. ");
+                    logger.warning("Invalid choice. Enter a number between 1 and 3. ");
                     scanner.nextLine();
                     return;
                 }
@@ -31,7 +35,7 @@ public class Main {
                         User user = new User(name);
                         userService.addUser(user);
 
-                        System.out.println(user.getUserName() + " has been added.");
+                        logger.info(user.getUserName() + " has been added.");
                         break;
 
                     case 2:
@@ -40,12 +44,12 @@ public class Main {
                         break;
 
                     case 3:
-                        System.out.println("Quitting game...");
+                        logger.info("Quitting game...");
                         scanner.close();
                         return;
 
                     default:
-                        System.out.println("Invalid choice. Enter 1, 2, or 3 to continue!");
+                        logger.warning("Invalid choice. Enter a number between 1 and 3. ");
                 }
             }
         }
