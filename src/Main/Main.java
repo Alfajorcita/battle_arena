@@ -17,14 +17,14 @@ public class Main {
                 if (!scanner.hasNextInt()) {
                     System.out.println("Invalid choice. Enter a number between 1 and 3. ");
                     scanner.nextLine();
-                    return;
+                    continue;
                 }
 
                 int choice = scanner.nextInt();
                 scanner.nextLine();
 
                 switch (choice) {
-                    case 1:  //Ändra om sedan till en metod
+                    case 1:  //Ändra om sedan till en metod och ska kopplas ihop med loggar + client/service/matchhistorik
                         System.out.print("Enter your battle alias: ");
                         String name = scanner.nextLine();
 
@@ -35,7 +35,7 @@ public class Main {
                         break;
 
                     case 2:
-                        GameManager.chooseCharacter(scanner);
+                        GameManager.chooseCharacter(scanner);  //Koppla ihop med battle alias
 
                         break;
 
