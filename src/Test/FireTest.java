@@ -1,0 +1,26 @@
+package Test;
+
+
+import Main.Fire;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class FireTest {
+
+    private Fire pyro;
+
+    @BeforeEach
+    void setUp(){
+        pyro = new Fire("Pyro", 100, 5, 15);
+    }
+
+    @Test
+    public void shouldReturnEightyWhenTakesTwentyDamage(){
+    pyro.takeDamage(20);
+
+    assertEquals(80, pyro.getHp());
+    }
+
+}

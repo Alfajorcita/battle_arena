@@ -9,7 +9,6 @@ public class Fire extends Character {
     }
 
     private boolean fireEscapeActive = false;
-    private final Random random = new Random();
 
     @Override
     public void specialAbility() {

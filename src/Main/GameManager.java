@@ -1,16 +1,17 @@
 package Main;
 
-import java.util.ArrayList;
-import java.util.Random;
 import java.util.Scanner;
+import java.util.logging.Logger;
 
 public class GameManager {
-    ArrayList<Character> characterList = new ArrayList<>();
-    static Random random = new Random();
+
+    private static final Logger logger = Logger.getLogger(GameManager.class.getName());
 
     public static void chooseCharacter(Scanner scanner) {
         CharacterService characterService = new CharacterService();
         characterService.createCharacters();
+        Character participant;//to save the object the user choose (Pyro, Coral or Terra)
+        //Outside While to use it after character selected.
 
         while (true) {
             System.out.println("Choose your character:");
@@ -31,40 +32,47 @@ public class GameManager {
 
             switch (charChoice) {
                 case 1:
-                    charName = "Pyro";
-                  //  characterService.getCharacter(0); <-- Behöver metod i characterService för att hämta karaktär
-                    System.out.println("You chose: " + charName);
+                    participant = characterService.selectCharacter("Pyro");
+                    break;
 
-                    startGame(scanner);
-                    //Pyro
-                    return;
                 case 2:
-                    charName = "Coral Tideweaver";
-                 //   characterService.getCharacter(1); <-- Behöver metod i characterService för att hämta karaktär
-                    System.out.println("You chose: " + charName);
+                    participant = characterService.selectCharacter("Coral");
+                    break;
 
-                    startGame(scanner);
-                    //Coral
-                    return;
                 case 3:
-                    charName = "Terra Stonebreaker";
-                  //  characterService.getCharacter(2); <--  Behöver metod i characterService för att hämta karaktär
-                    System.out.println("You chose: " + charName);
-                    startGame(scanner);
-                    //Terra
+                    participant = characterService.selectCharacter("Terra");
+                    break;
+
+                case 4:
                     return;
-                case 4: // Tillbaka till huvudmenyn?
-                    return;
+
                 default:
-                    System.out.println("Invalid choice. Choose 1, 2, 3, or 4.");
+                    logger.warning("Invalid choice. Enter a number between 1 and 4.");
+                    continue;
             }
 
+            logger.info("You chose: " + participant.getName());
 
+            ComputerOpponent computer = new ComputerOpponent();
+
+            Character opponent = computer.makeChoice(characterService);
+
+// Viktigt: Vi använder samma characterService som spelaren använde.
+// Eftersom selectCharacter() redan har tagit bort spelarens karaktär
+// kan datorn inte välja den.
+
+            logger.info("Computer chose: " + opponent.getName()); // 4. Vi loggar valet med logger.info()
+            startGame(scanner, participant, opponent);
+            return;
         }
     }
 
 
-    public static void startGame(Scanner scanner) {
+    public static void startGame(Scanner scanner,
+                                 Character participant,
+                                 Character opponent) { // scanner: för att läsa användarens val.
+
+
         while (true) {
             System.out.println("1. Start Battle");
             System.out.println("2. Go back to menu");
@@ -80,31 +88,37 @@ public class GameManager {
 
             switch (menuChoice) {
                 case 1:
+                    Battle battle = new Battle(participant, opponent, scanner);// scanner: gör det möjligt att läsa spelarens val.
+                    battle.startBattle();
+                    return; //// 3. return avslutar startGame() när striden är slut.
+                // 1. new Battle(participant, opponent) skapar ett objekt av klassen Battle
+// och skickar med de två karaktärerna.
+
+// 2. battle.startBattle() anropar metoden som vi redan har programmerat
+// för att starta striden.
                     // Start battle, här ska det vara metod för nedräkning "3, 2, 1 Battle Starts now!" Få in thread
                     //  Sedan metod för att hämta vem som börjar först och då börjar spelet
-
-                    return;
 
                 case 2:
                     // Go back to menu
                     return;
 
                 default:
-                    System.out.println("Invalid choice. Choose 1 or 2.");
+                    logger.warning("Invalid choice. Enter 1 or 2.");
             }
         }
     }
 
 
-    public static void turnMenu(Scanner scanner) {
+    public static int turnMenu(Scanner scanner) { //vi behöver en int, inte void
         while (true) {
             System.out.println("1. Attack");
             System.out.println("2. Special ability");
 
             if (!scanner.hasNextInt()) {
-                System.out.println("Enter a number between 1 and 2.");
+                System.out.println("Enter 1 or 2.");
                 scanner.nextLine();
-                return;
+                continue;
             }
 
             int attackChoice = scanner.nextInt();
@@ -112,21 +126,14 @@ public class GameManager {
 
             switch (attackChoice) {
                 case 1:
-                    // Anropa den vanliga attacken här.
-                    return;
+                    return 1; // 1 när spelaren väljer att attackera.
 
                 case 2:
-                    // Anropa specialförmågan här.
-                    return;
+                    return 2; // 2 när spelaren väljer att använda sin specialförmåga.
 
                 default:
-                    System.out.println("Invalid choice. Enter a number between 1 and 2.");
+                    logger.warning("Invalid choice. Enter 1 or 2.");
             }
         }
     }
-
 }
-
-
-
-

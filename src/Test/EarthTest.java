@@ -1,10 +1,9 @@
 package Test;
 
 import Main.Earth;
-
+import Main.ShieldStats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EarthTest {
@@ -13,53 +12,64 @@ public class EarthTest {
 
     @BeforeEach
     void setUp(){
-        terra = new Earth("Jord", 50, 10, 15);
+        terra = new Earth("Muddy", 50, 10, 15);
 
     }
 
     @Test
     void specialAbilityShouldReduceIncomingDamageCorrectly(){
-        Character defender = new Earth("Mud", 50, 10, 15);
+        int startHp = terra.getHp();
         int incomingDamage = 20;
 
-        int finalDamage = terra.specialAbility(terra, defender, incomingDamage);
+        terra.specialAbility();
+        terra.takeDamage(incomingDamage);
 
-        assertTrue(finalDamage >= 10, "Skadan borde vara minst 10 (20-10 block");
-        assertTrue(finalDamage <= 15, "Skadan borde vara högst 15 (10-5 block)");
+        int actualDamage = startHp - terra.getHp();
+        int minExpectedDamage = incomingDamage - ShieldStats.MAX_DEFEND.getValue(); // 20 - 10 = 10
+        int maxExpectedDamage = incomingDamage - ShieldStats.MIN_DEFEND.getValue(); // 20 - 5 = 15
+
+        assertTrue(actualDamage >= minExpectedDamage && actualDamage <= maxExpectedDamage);
     }
 
     @Test
-    void specialAbilityShouldReduceAttackerHpCorrectly(){
-        Character defender = new Earth("Fiende", 50, 10, 15);
-        int incomingDamage = 20;
+    void sheildShouldResetAfterTakingDamage(){
+        terra.specialAbility();
+        terra.takeDamage(20); // Första attacken absorberas delvis av skölden
+
+        int hpAfterFirstHit = terra.getHp();
+        int secondAttackDamage = 10;
+
+        terra.takeDamage(secondAttackDamage); // Andra attacken ska ge full skada
+
+        assertEquals(hpAfterFirstHit - secondAttackDamage, terra.getHp());
+    }
+
+
+    @Test
+    void takeDamageShouldNotHealWhenShieldIsGreaterThanDamage() {
         int startHp = terra.getHp();
 
-        int finalDamage = terra.specialAbility(terra, defender, incomingDamage);
+        terra.specialAbility(); // Ger minst 5 i sköld
+        terra.takeDamage(2);    // Skadan är lägre än skölden
 
-        assertEquals(startHp - finalDamage, terra.getHp(), "Terras HP uppdaterades inte korrekt efter skadan");
-    }
-
-
-    @Test
-     void attackShouldreturnRandomDamage(){
-        Character attacker = new Earth("jord", 50, 10, 15);
-        Character defender = new Earth("terra", 60, 10, 15);
-
-        int damage = terra.attack(terra, defender);
-
-        assertTrue(damage>=10);
-        assertTrue(damage<=15);
-        assertFalse(damage==0);
+        // Kontrollera att HP inte har ökat (actualDamage blev 0)
+        assertEquals(startHp, terra.getHp());
     }
 
     @Test
-    void defendShouldReturnRandomDamage(){
-        //skapa en random 5-10
+    void attackShouldReturnDamageWithinRange() {
+        for (int i = 0; i < 50; i++) {
+            int damage = terra.attack();
+            assertTrue(damage >= 10 && damage <= 15);
+        }
+    }
 
-        int defend = 5 + (int)(Math.random() * (10 - 5) + 1);
+    @Test
+    void isAliveShouldReturnFalseWhenHpReachesZero() {
+        terra.takeDamage(50);
 
-        assertTrue(defend<=10);
-        assertTrue(defend>=5);
+        assertEquals(0, terra.getHp());
+        assertFalse(terra.isAlive());
     }
 
 }

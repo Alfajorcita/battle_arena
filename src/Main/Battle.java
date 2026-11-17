@@ -1,14 +1,21 @@
 package Main;
 import java.util.Random;
+import java.util.logging.Logger;
+import java.util.Scanner;
 
 public class Battle {
+    private static final Logger logger = Logger.getLogger(Battle.class.getName());
 
     private Character participant;
     private Character opponent;
+    private Scanner scanner; // vi behöver ha tillgång till samma Scanner som GameManager använder
+// för att läsa vad spelaren har valt.
 
-    public Battle(Character participant, Character opponent) {
+    public Battle(Character participant, Character opponent, Scanner scanner) {
         this.participant = participant;
         this.opponent = opponent;
+        this.scanner = scanner; // scanner: tar emot samma Scanner-objekt som GameManager använder.
+        // this.scanner = scanner; sparar Scanner-objektet i ett attribut i klassen Battle.
     }
 
     public Character chooseFirstPlayer() { //choose random who starts
@@ -36,14 +43,33 @@ public class Battle {
                 defender = participant;
             }
 
-            int damage = currentPlayer.attack();//Calcula el dano
+            int choice;
 
-            defender.takeDamage(damage);  // Apply damage
+            if (currentPlayer == participant) { // Om det är spelarens tur: turnMenu() returnerar spelarens val.
+                choice = GameManager.turnMenu(scanner);
+            } else {
+                choice = new Random().nextInt(1, 3); // Om det är datorns tur: Random genererar ett slumpmässigt tal mellan 1 och 2.
+            }
 
-            System.out.println(currentPlayer.getName()
-                    + " causes " + damage
-                    + " damage. " + defender.getName() + " has "
-                    + defender.getHp() + " HP left.");
+            if (choice == 1) { // choice == 1: karaktären attackerar och försvararen tar skada.
+                // Normal attack
+                int hpBefore = defender.getHp();
+                int damage = currentPlayer.attack();
+                defender.takeDamage(damage);
+
+                int actualDamage = hpBefore - defender.getHp(); // actualDamage: beräknar hur mycket HP försvararen faktiskt förlorade,
+                // med hänsyn till specialförmågor som Fire Escape och Earth Absorb.
+
+
+                System.out.println(currentPlayer.getName()
+                        + " causes " + actualDamage
+                        + " damage. " + defender.getName()
+                        + " has " + defender.getHp() + " HP left.");
+
+            } else if (choice == 2) { // choice == 2: karaktären använder sin specialförmåga genom specialAbility().
+                // Special Ability
+                currentPlayer.specialAbility();
+            }
             //Defender: representerar character som tar emot attacken, oavsett om det är användaren eller datorn.
 
             if (!defender.isAlive()) { //kontrolerar om charactererna lever. True när defender död
@@ -52,7 +78,8 @@ public class Battle {
             // Switch turns
             currentPlayer = defender;
         }
-        System.out.println(currentPlayer.getName() + " wins the battle!");
+        logger.info("Battle has ended.");
+        logger.info(currentPlayer.getName() + " wins the battle!");
     }
 }
 
