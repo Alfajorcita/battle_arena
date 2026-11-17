@@ -7,7 +7,7 @@ public class Main {
 
     private static final Logger logger = Logger.getLogger(Main.class.getName());
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
 
             Scanner scanner = new Scanner(System.in);
             UserService userService = new UserService();

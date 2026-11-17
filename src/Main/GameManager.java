@@ -1,20 +1,15 @@
 package Main;
 
-import java.util.ArrayList;
-import java.util.Random;
 import java.util.Scanner;
 import java.util.logging.Logger;
 
 public class GameManager {
-    ArrayList<Character> characterList = new ArrayList<>();
-    static Random random = new Random();
+
     private static final Logger logger = Logger.getLogger(GameManager.class.getName());
 
     public static void chooseCharacter(Scanner scanner) {
         CharacterService characterService = new CharacterService();
-
         characterService.createCharacters();
-
         Character participant;//to save the object the user choose (Pyro, Coral or Terra)
         //Outside While to use it after character selected.
 

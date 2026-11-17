@@ -7,8 +7,6 @@ public enum WaterAbility {
     private final int Max_Effect;
     private final int Min_Effect;
 
-
-
     WaterAbility(String abilityName, int Max_Effect, int Min_Effect) {
         this.abilityName = abilityName;
         this.Max_Effect = Max_Effect;
