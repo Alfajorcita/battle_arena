@@ -27,10 +27,10 @@ public class Main {
                         user = new User(name);
                         userService.addUser(user);
                         System.out.println("*=*=*=" + user.getUserName() + " has been added*=*=*=");
-                    } else {
+                    }
                         GameManager.chooseCharacter(scanner);
                     }
-                }
+
                 case "2" -> {
                     System.out.println("Quitting game...");
                     scanner.close();
