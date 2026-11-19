@@ -1,11 +1,9 @@
 package Main;
 
 import java.util.Random;
-import java.util.logging.Logger;
 import java.util.Scanner;
 
 public class Battle {
-    private static final Logger logger = Logger.getLogger(Battle.class.getName());
 
     private Character participant;
     private Character opponent;
@@ -79,6 +77,15 @@ public class Battle {
         }
         System.out.println("\n---Battle has ended---");
         System.out.println("*=*=*" + currentPlayer.getName() + " wins the battle! *=*=*");
+
+        if (!participant.isAlive()) {
+            System.out.println("Game over! Try again!");
+            SoundFX sound_FX = new SoundFX();
+            SoundFX.gameOverSound();
+        } else {
+            SoundFX sound_FX = new SoundFX();
+            SoundFX.winningSound();
+        }
     }
 }
 
