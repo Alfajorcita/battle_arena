@@ -16,7 +16,7 @@ public class Earth extends Character {
         int defend = random.nextInt(min, max + 1);
         this.shield = this.shield + defend;
 
-        abilityPrint(" to block " + defend + " damage at next attack");
+        abilityPrint("to block " + defend + " damage at next attack");
     }
 
     @Override

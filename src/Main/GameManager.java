@@ -9,7 +9,7 @@ public class GameManager {
         characterService.createCharacters();
 
         System.out.println("\nChoose your character: ");
-        System.out.println("\n1. Pyro • 90 HP • Fire Escape");
+        System.out.println("\n1. Pyro • 90 HP • Fire Escape"); // ta bort hårdkodningen! skriva ut damage min/max?
         System.out.println("2. Coral • 85 HP • Healing Tide");
         System.out.println("3. Terra • 95 HP • Earth Absorb");
         System.out.println("4. Back to menu");

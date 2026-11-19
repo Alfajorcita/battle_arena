@@ -70,7 +70,7 @@ public class Battle {
 
         System.out.println("____________________________________________________________________");
         System.out.println("\n---Battle has ended---");
-        System.out.println("*=*=*" + currentPlayer.getName() + " wins the battle! *=*=*");
+        System.out.println("*=*=* " + currentPlayer.getName() + " wins the battle! *=*=*");
 
         if (!participant.isAlive()) {
             System.out.println("Game over! Try again!");
