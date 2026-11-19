@@ -25,11 +25,11 @@ public abstract class Character {
         return hp;
     }
 
-    public int getMinDamage() {
+    public int getMinDamage() { //Ta bort?
         return minDamage;
     }
 
-    public int getMaxDamage() {
+    public int getMaxDamage() { //Ta bort?
         return maxDamage;
     }
 
