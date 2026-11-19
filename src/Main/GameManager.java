@@ -9,9 +9,9 @@ public class GameManager {
         characterService.createCharacters();
 
         System.out.println("\nChoose your character: ");
-        System.out.println("\n1. Pyro • 90 HP • Fireball");
+        System.out.println("\n1. Pyro • 90 HP • Fire Escape");
         System.out.println("2. Coral • 85 HP • Healing Tide");
-        System.out.println("3. Terra • 95 HP • Defend");
+        System.out.println("3. Terra • 95 HP • Earth Absorb");
         System.out.println("4. Back to menu");
 
         int choice = readChoice(scanner, 4);
@@ -28,8 +28,10 @@ public class GameManager {
 
         Character opponent = new ComputerOpponent().makeChoice(characterService);
 
+        System.out.println("_______________________________________");
         System.out.println("You chose: " + participant.getName());
         System.out.println("Computer chose: " + opponent.getName());
+        System.out.println("_______________________________________");
 
         startGame(scanner, participant, opponent);
     }

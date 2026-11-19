@@ -8,7 +8,7 @@ public class SoundFX {
     public static void gameOverSound() {
 
         try {
-            File file = new File("Gameover.wav");  //Skapa file-objekt som hittar ljudfilen
+            File file = new File("src/Main/Gameover.wav");  //Skapa file-objekt som hittar ljudfilen
             AudioInputStream audioStream =  // Läser in ljudfilen
                     AudioSystem.getAudioInputStream(file);
 
@@ -34,7 +34,7 @@ public class SoundFX {
 
     public static void winningSound() {
         try {
-            File winFile = new File("GameWin.wav");
+            File winFile = new File("src/Main/GameWin.wav");
             AudioInputStream audioStream =
                     AudioSystem.getAudioInputStream(winFile);
 

@@ -4,8 +4,8 @@ public class Earth extends Character {
 
     private int shield = ShieldStats.DEFAULT_SHIELD.getValue();
 
-    public Earth(String name, int hp, int minDamage, int maxDamage) {
-        super(name, hp, minDamage, maxDamage);
+    public Earth(String name, int hp, int minDamage, int maxDamage, SpecialAbility ability) {
+        super(name, hp, minDamage, maxDamage, SpecialAbility.EARTH_ABSORB);
     }
 
     @Override
@@ -16,7 +16,7 @@ public class Earth extends Character {
         int defend = random.nextInt(min, max + 1);
         this.shield = this.shield + defend;
 
-        System.out.println(getName() + " use " + SpecialAbility.EARTH_ABSORB + " and block up to " + defend + " damage at the next attack!");
+        abilityPrint(" to block " + defend + " damage at next attack");
     }
 
     @Override
@@ -26,11 +26,7 @@ public class Earth extends Character {
             actualDamage = ShieldStats.DEFAULT_SHIELD.getValue();
         }
         shield = 0;
-
-        System.out.println(getName() + " takes " + actualDamage + " damage!" );
-
         return super.takeDamage(actualDamage);
     }
-
 }
 
