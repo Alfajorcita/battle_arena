@@ -23,8 +23,10 @@ public class Battle {
         int randomCharacter = random.nextInt(2);
 
         if (randomCharacter == 0) {
+            System.out.println("You start!");
             return participant;
         } else {
+            System.out.println("Your opponent starts!");
             return opponent;
         }
     }
@@ -79,8 +81,18 @@ public class Battle {
             currentPlayer = defender;
         }
         logger.info("Battle has ended.");
-        logger.info(currentPlayer.getName() + " wins the battle!");
-    }
+
+        if (!participant.isAlive()) {
+            System.out.println("Game over! Try again!");
+            SoundFX sound_FX = new SoundFX();
+            SoundFX.gameOverSound();
+        } else {
+            System.out.println("Congratulations! You won the battle!");
+            SoundFX sound_FX = new SoundFX();
+            SoundFX.winningSound();
+        }
+       // logger.info(currentPlayer.getName() + " wins the battle!");  // ta bort? /Karolina
+}
 }
 
 
