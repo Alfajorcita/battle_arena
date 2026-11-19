@@ -2,6 +2,7 @@ package Main;
 
 import javax.sound.sampled.*;
 import java.io.File;
+import java.io.IOException;
 
 public class SoundFX {
     public static void gameOverSound() {
@@ -24,13 +25,14 @@ public class SoundFX {
             clip.close();  // Stänger klippet och ljudströmmen.
             audioStream.close();
 
-
-        } catch (Exception e) {
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             System.out.println("Could not play sound.");
-            e.printStackTrace();  //Ger detaljinfo att felsöka och vad som hände
+            e.printStackTrace();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
-
     }
+
 
     public static void winningSound() {
         try {
@@ -50,14 +52,15 @@ public class SoundFX {
             audioStream.close();
 
 
-        } catch (Exception e) {
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             System.out.println("Could not play sound.");
             e.printStackTrace();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
-
     }
-        }
 
+}
 
 
 
