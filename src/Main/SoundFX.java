@@ -25,11 +25,9 @@ public class SoundFX {
             clip.close();  // Stänger klippet och ljudströmmen.
             audioStream.close();
 
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException | InterruptedException e) {
             System.out.println("Could not play sound.");
             e.printStackTrace();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
         }
     }
 
@@ -52,14 +50,11 @@ public class SoundFX {
             audioStream.close();
 
 
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException | InterruptedException e) {
             System.out.println("Could not play sound.");
             e.printStackTrace();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
         }
     }
-
 }
 
 
