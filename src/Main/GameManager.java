@@ -89,6 +89,7 @@ public class GameManager {
             switch (menuChoice) {
                 case 1:
                     Battle battle = new Battle(participant, opponent, scanner);// scanner: gör det möjligt att läsa spelarens val.
+                    CountDownService.countDown();
                     battle.startBattle();
                     return; //// 3. return avslutar startGame() när striden är slut.
                 // 1. new Battle(participant, opponent) skapar ett objekt av klassen Battle
