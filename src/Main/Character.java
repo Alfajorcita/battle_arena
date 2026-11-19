@@ -2,18 +2,20 @@ package Main;
 
 import java.util.Random;
 
-public abstract class Character {
+public abstract class Character implements SpecialAbilityUser{
     private String name;
     private int hp;
     private int minDamage;
     private int maxDamage;
+    private SpecialAbility ability;
     protected Random random;
 
-    public Character(String name, int hp, int minDamage, int maxDamage) {
+    public Character(String name, int hp, int minDamage, int maxDamage, SpecialAbility ability) {
         this.name = name;
         this.hp = hp;
         this.minDamage = minDamage;
         this.maxDamage = maxDamage;
+        this.ability = ability;
         this.random= new Random();
     }
 
@@ -25,12 +27,8 @@ public abstract class Character {
         return hp;
     }
 
-    public int getMinDamage() {
-        return minDamage;
-    }
-
-    public int getMaxDamage() {
-        return maxDamage;
+    public SpecialAbility getAbility() {
+        return ability;
     }
 
     public int attack(){
@@ -50,6 +48,15 @@ public abstract class Character {
             hp = 0;
         }
         return hp;
+    }
+
+    public void attackPrint(int damage){
+        System.out.println(this.name + " use attack and does " + damage + " damage");
+    }
+
+    public void abilityPrint(String effectDescription){
+        System.out.println(this.name + " use " + this.ability + " " + effectDescription);
+
     }
 
 }

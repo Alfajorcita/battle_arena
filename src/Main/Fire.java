@@ -4,8 +4,8 @@ import java.util.Random;
 
 public class Fire extends Character {
 
-    public Fire(String name, int hp, int minDamage, int maxDamage) {
-        super(name, hp, minDamage, maxDamage);
+    public Fire(String name, int hp, int minDamage, int maxDamage, SpecialAbility ability) {
+        super(name, hp, minDamage, maxDamage, SpecialAbility.FIRE_ESCAPE);
     }
 
     private boolean fireEscapeActive = false;
@@ -13,8 +13,7 @@ public class Fire extends Character {
     @Override
     public void specialAbility() {
         fireEscapeActive = true;
-        System.out.println(getName() + " uses "
-                + SpecialAbility.FIRE_ESCAPE);
+        abilityPrint("to escape next attack");
     }
 
     @Override
@@ -26,11 +25,11 @@ public class Fire extends Character {
             int chance = random.nextInt(100);
 
             if (chance < 70) {
-                System.out.println(getName() + " escapes the attack!");
+                System.out.println(getName() + " escaped the attack");
                 return getHp();
             }
 
-            System.out.println(getName() + " fails to escape!");
+            // fail escape: syns i "Current HP i slutet av omgången"
         }
 
         return super.takeDamage(damage);

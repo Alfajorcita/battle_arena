@@ -16,7 +16,7 @@ public class ComputerOpponent {
         var available = characterService.getAvailableCharacters();
 
         if (available.isEmpty()) {
-            throw new IllegalStateException("Det finns inga karaktärer kvar att välja!");
+            throw new IllegalStateException("There is no more characters to chose!");
         }
 
         int randomIndex = random.nextInt(available.size()); // tar fram en random index från storleken på listan

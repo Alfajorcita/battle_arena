@@ -29,58 +29,59 @@ public class Battle {
         }
     }
 
-    public void startBattle() {
 
-        Character currentPlayer = chooseFirstPlayer(); //currentPlayer can be the user or the opponent (computer).
+    public void startBattle() {
+        Character currentPlayer = chooseFirstPlayer();
+        int round = 1;
 
         while (participant.isAlive() && opponent.isAlive()) {
+            System.out.println("____________________________________________________________________");
+            System.out.println("ROUND " + round);
 
-            Character defender;
+            // Gör två drag per runda (en för vardera spelare)
+            for (int turn = 0; turn < 2; turn++) {
+                Character defender = (currentPlayer == participant) ? opponent : participant;
+                System.out.println("\n--- " + currentPlayer.getName() + "'s turn ---");
+                int choice = (currentPlayer == participant) ? GameManager.turnMenu(scanner) : new Random().nextInt(1, 3);
 
-            if (currentPlayer == participant) {
-                defender = opponent;
-            } else {
-                defender = participant;
+                if (choice == 1) {
+                    System.out.println(currentPlayer.getName() + " chose Attack");
+                    int hpBefore = defender.getHp();
+                    int damage = currentPlayer.attack();
+                    defender.takeDamage(damage);
+                    int actualDamage = hpBefore - defender.getHp();
+
+                    currentPlayer.attackPrint(actualDamage);
+                } else if (choice == 2) {
+                    System.out.println(currentPlayer.getName() + " chose Specialability");
+                    currentPlayer.specialAbility();
+                }
+
+                if (!defender.isAlive()) {
+                    break;
+                }
+                currentPlayer = defender;
             }
 
-            int choice;
-
-            if (currentPlayer == participant) { // Om det är spelarens tur: turnMenu() returnerar spelarens val.
-                choice = GameManager.turnMenu(scanner);
-            } else {
-                choice = new Random().nextInt(1, 3); // Om det är datorns tur: Random genererar ett slumpmässigt tal mellan 1 och 2.
-            }
-
-            if (choice == 1) { // choice == 1: karaktären attackerar och försvararen tar skada.
-                // Normal attack
-                int hpBefore = defender.getHp();
-                int damage = currentPlayer.attack();
-                defender.takeDamage(damage);
-
-                int actualDamage = hpBefore - defender.getHp(); // actualDamage: beräknar hur mycket HP försvararen faktiskt förlorade,
-                // med hänsyn till specialförmågor som Fire Escape och Earth Absorb.
-
-
-                System.out.println(currentPlayer.getName()
-                        + " causes " + actualDamage
-                        + " damage. " + defender.getName()
-                        + " has " + defender.getHp() + " HP left.");
-
-            } else if (choice == 2) { // choice == 2: karaktären använder sin specialförmåga genom specialAbility().
-                // Special Ability
-                currentPlayer.specialAbility();
-            }
-            //Defender: representerar character som tar emot attacken, oavsett om det är användaren eller datorn.
-
-            if (!defender.isAlive()) { //kontrolerar om charactererna lever. True när defender död
-                break;
-            }
-            // Switch turns
-            currentPlayer = defender;
+            // Skriv ut bådas HP i slutet av rundan
+            System.out.println("____________________________________________________________________");
+            System.out.println(participant.getName() + " current HP: " + participant.getHp());
+            System.out.println(opponent.getName() + " current HP: " + opponent.getHp());
+            round++;
         }
-        logger.info("Battle has ended.");
-        logger.info(currentPlayer.getName() + " wins the battle!");
+
+        System.out.println("____________________________________________________________________");
+        System.out.println("Battle ended");
+        if (participant.isAlive()) {
+            System.out.println("You win");
+        } else {
+            System.out.println("Computer win");
+        }
+        System.out.println("Game saved to file");
     }
+
+
+
 }
 
 

@@ -2,6 +2,7 @@ package Test;
 
 import Main.Earth;
 import Main.ShieldStats;
+import Main.SpecialAbility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -12,7 +13,7 @@ public class EarthTest {
 
     @BeforeEach
     void setUp(){
-        terra = new Earth("Muddy", 50, 10, 15);
+        terra = new Earth("Muddy", 50, 10, 15, SpecialAbility.EARTH_ABSORB);
 
     }
 

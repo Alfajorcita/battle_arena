@@ -3,7 +3,7 @@ package Main;
 public enum SpecialAbility {
 
         FIRE_ESCAPE("Fire Escape"),
-        HEAL("Healing Tide"),
+        HEALING_TIDE("Healing Tide"),
         EARTH_ABSORB("Earth Absorb");
 
     private final String text;
