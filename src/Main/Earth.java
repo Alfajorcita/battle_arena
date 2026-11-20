@@ -14,7 +14,7 @@ public class Earth extends Character {
         int max = ShieldStats.MAX_DEFEND.getValue();
 
         int defend = random.nextInt(min, max + 1);
-        this.shield = this.shield + defend;
+        this.shield = defend;  // ändrad så att ny sköld ersätter den gamla, så det inte går att lägga flera sköldar på hög ifall spelaren väljer detta varje omgång
 
         abilityPrint("to block " + defend + " damage at next attack");
     }
