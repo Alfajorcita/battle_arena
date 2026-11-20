@@ -1,11 +1,9 @@
 package Main;
 
 import java.util.Random;
-import java.util.logging.Logger;
 import java.util.Scanner;
 
 public class Battle {
-    private static final Logger logger = Logger.getLogger(Battle.class.getName());
 
     private Character participant;
     private Character opponent;
@@ -20,7 +18,6 @@ public class Battle {
     public Character chooseFirstPlayer() {
         Random random = new Random();
         int randomCharacter = random.nextInt(2);
-        User user = new User(participant.getName());
 
         if (randomCharacter == 0) {
             System.out.println( participant.getName() +  " starts!" );
@@ -33,52 +30,56 @@ public class Battle {
 
     public void startBattle() {
 
-
         Character currentPlayer = chooseFirstPlayer();
+        int round = 1;
 
         while (participant.isAlive() && opponent.isAlive()) {
+            System.out.println("─".repeat(40));
+            System.out.println("ROUND " + round);
 
-            Character defender;
+            for (int turn = 0; turn < 2; turn++) {
+                Character defender = (currentPlayer == participant) ? opponent : participant;
+                System.out.println("\n--- " + currentPlayer.getName() + "'s turn ---");
+                int choice = (currentPlayer == participant) ? GameManager.turnMenu(scanner) : new Random().nextInt(1, 3);
 
-            if (currentPlayer == participant) {
-                defender = opponent;
-            } else {
-                defender = participant;
+                if (choice == 1) {
+                    System.out.println(currentPlayer.getName() + " chose Attack");
+                    int hpBefore = defender.getHp();
+                    int damage = currentPlayer.attack();
+                    defender.takeDamage(damage);
+                    int actualDamage = hpBefore - defender.getHp();
+
+                    currentPlayer.attackPrint(actualDamage);
+                } else if (choice == 2) {
+                    System.out.println(currentPlayer.getName() + " chose Specialability");
+                    currentPlayer.specialAbility();
+                }
+
+                if (!defender.isAlive()) {
+                    break;
+                }
+                currentPlayer = defender;
             }
 
-            int choice;
-
-            if (currentPlayer == participant) {
-                choice = GameManager.turnMenu(scanner);
-            } else {
-                choice = new Random().nextInt(1, 3);
-            }
-
-            if (choice == 1) {
-                int hpBefore = defender.getHp();
-                int damage = currentPlayer.attack();
-                defender.takeDamage(damage);
-
-                int actualDamage = hpBefore - defender.getHp();
-
-                System.out.println(currentPlayer.getName()
-                        + " causes " + actualDamage
-                        + " damage. " + defender.getName()
-                        + " has " + defender.getHp() + " HP left.");
-
-            } else if (choice == 2) {
-
-                currentPlayer.specialAbility();
-            }
-
-            if (!defender.isAlive()) {
-                break;
-            }
-
-            currentPlayer = defender;
+            // Skriv ut bådas HP i slutet av rundan
+            System.out.println("─".repeat(40));
+            System.out.println(participant.getName() + " current HP: " + participant.getHp());
+            System.out.println(opponent.getName() + " current HP: " + opponent.getHp());
+            round++;
         }
-        System.out.println("\n---Battle has ended---");
-        System.out.println("*=*=*" + currentPlayer.getName() + " wins the battle! *=*=*");
+
+        System.out.println("─".repeat(40));
+        System.out.println("\n--- Battle has ended ---");
+        System.out.println("*=*=* " + currentPlayer.getName() + " wins the battle! *=*=*");
+
+        if (!participant.isAlive()) {
+            System.out.println("Game over! Try again!");
+            SoundFX sound_FX = new SoundFX();
+            SoundFX.gameOverSound();
+        } else {
+            SoundFX sound_FX = new SoundFX();
+            SoundFX.winningSound();
+        }
     }
 }
 

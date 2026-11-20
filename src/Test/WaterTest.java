@@ -1,5 +1,6 @@
 package Test;
 
+import Main.SpecialAbility;
 import Main.Water;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,7 +14,7 @@ public class WaterTest {
 
     @BeforeEach
     void setup() {
-        coral = new Water("Water", 85, 4, 15);
+        coral = new Water("Water", 85, 4, 15, SpecialAbility.HEALING_TIDE);
     }
 
     @AfterEach

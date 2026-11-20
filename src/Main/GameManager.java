@@ -1,139 +1,76 @@
 package Main;
 
 import java.util.Scanner;
-import java.util.logging.Logger;
 
 public class GameManager {
-
-    private static final Logger logger = Logger.getLogger(GameManager.class.getName());
 
     public static void chooseCharacter(Scanner scanner) {
         CharacterService characterService = new CharacterService();
         characterService.createCharacters();
-        Character participant;//to save the object the user choose (Pyro, Coral or Terra)
-        //Outside While to use it after character selected.
 
-        while (true) {
-            System.out.println("Choose your character:");
-            System.out.println("1. Pyro • 90 HP • Fireball");
-            System.out.println("2. Coral • 85 HP • Healing Tide");
-            System.out.println("3. Terra • 95 HP • Defend");
-            System.out.println("4. Back to menu");
+        System.out.println("\nChoose your character: ");
+        System.out.println("\n1. Pyro • 90 HP • Fire Escape"); // ta bort hårdkodningen! skriva ut damage min/max?
+        System.out.println("2. Coral • 85 HP • Healing Tide");
+        System.out.println("3. Terra • 95 HP • Earth Absorb");
+        System.out.println("4. Back to menu");
 
-            if (!scanner.hasNextInt()) {
-                System.out.println("Enter a number between 1 and 4.");
-                scanner.nextLine();
-                return;
-            }
+        int choice = readChoice(scanner, 4);
+        if (choice == 4) return;
 
-            int charChoice = scanner.nextInt();
-            scanner.nextLine();
-            String charName;
+        String name = switch (choice) {
+            case 1 -> "Pyro";
+            case 2 -> "Coral";
+            case 3 -> "Terra";
+            default -> throw new IllegalStateException();
+        };
 
-            switch (charChoice) {
-                case 1:
-                    participant = characterService.selectCharacter("Pyro");
-                    break;
+        Character participant = characterService.selectCharacter(name);
 
-                case 2:
-                    participant = characterService.selectCharacter("Coral");
-                    break;
+        Character opponent = new ComputerOpponent().makeChoice(characterService);
 
-                case 3:
-                    participant = characterService.selectCharacter("Terra");
-                    break;
+        System.out.println("─".repeat(40));
+        System.out.println("You chose: " + participant.getName());
+        System.out.println("Computer chose: " + opponent.getName());
+        System.out.println("─".repeat(40));
 
-                case 4:
-                    return;
 
-                default:
-                    logger.warning("Invalid choice. Enter a number between 1 and 4.");
-                    continue;
-            }
-
-            logger.info("You chose: " + participant.getName());
-
-            ComputerOpponent computer = new ComputerOpponent();
-
-            Character opponent = computer.makeChoice(characterService);
-
-// Viktigt: Vi använder samma characterService som spelaren använde.
-// Eftersom selectCharacter() redan har tagit bort spelarens karaktär
-// kan datorn inte välja den.
-
-            logger.info("Computer chose: " + opponent.getName()); // 4. Vi loggar valet med logger.info()
-            startGame(scanner, participant, opponent);
-            return;
-        }
+        startGame(scanner, participant, opponent);
     }
-
 
     public static void startGame(Scanner scanner,
                                  Character participant,
-                                 Character opponent) { // scanner: för att läsa användarens val.
+                                 Character opponent) {
 
+        System.out.println("1. Start Battle");
+        System.out.println("2. Go back to menu");
 
-        while (true) {
-            System.out.println("1. Start Battle");
-            System.out.println("2. Go back to menu");
-
-            if (!scanner.hasNextInt()) {
-                System.out.println("Choose your move. Enter 1 or 2.");
-                scanner.nextLine();
-                return;
-            }
-
-            int menuChoice = scanner.nextInt();
-            scanner.nextLine();
-
-            switch (menuChoice) {
-                case 1:
-                    Battle battle = new Battle(participant, opponent, scanner);// scanner: gör det möjligt att läsa spelarens val.
-                    battle.startBattle();
-                    return; //// 3. return avslutar startGame() när striden är slut.
-                // 1. new Battle(participant, opponent) skapar ett objekt av klassen Battle
-// och skickar med de två karaktärerna.
-
-// 2. battle.startBattle() anropar metoden som vi redan har programmerat
-// för att starta striden.
-                    // Start battle, här ska det vara metod för nedräkning "3, 2, 1 Battle Starts now!" Få in thread
-                    //  Sedan metod för att hämta vem som börjar först och då börjar spelet
-
-                case 2:
-                    // Go back to menu
-                    return;
-
-                default:
-                    logger.warning("Invalid choice. Enter 1 or 2.");
-            }
+        if (readChoice(scanner, 2) == 1) {
+            Battle battle = new Battle(participant, opponent, scanner);
+            CountDownService.countDown();  //countdown 321 battle starts now!
+            battle.startBattle();
         }
     }
 
+    public static int turnMenu(Scanner scanner) {
+        System.out.println("1. Attack");
+        System.out.println("2. Special ability");
 
-    public static int turnMenu(Scanner scanner) { //vi behöver en int, inte void
+        return readChoice(scanner, 2);
+    }
+
+    private static int readChoice(Scanner scanner, int max) {
         while (true) {
-            System.out.println("1. Attack");
-            System.out.println("2. Special ability");
+            String input = scanner.nextLine().trim();
 
-            if (!scanner.hasNextInt()) {
-                System.out.println("Enter 1 or 2.");
-                scanner.nextLine();
-                continue;
+            try {
+                int choice = Integer.parseInt(input);
+                if (choice >= 1 && choice <= max) {
+                    return choice;
+                }
+            } catch (NumberFormatException e) {
+
             }
-
-            int attackChoice = scanner.nextInt();
-            scanner.nextLine();
-
-            switch (attackChoice) {
-                case 1:
-                    return 1; // 1 när spelaren väljer att attackera.
-
-                case 2:
-                    return 2; // 2 när spelaren väljer att använda sin specialförmåga.
-
-                default:
-                    logger.warning("Invalid choice. Enter 1 or 2.");
-            }
+            System.out.println("Invalid choice. Enter 1 to " + max + ".");
         }
     }
 }
