@@ -1,4 +1,4 @@
-package Main;
+package characters.abilities;
 
 public enum WaterAbility {
     HEALING (5,2);

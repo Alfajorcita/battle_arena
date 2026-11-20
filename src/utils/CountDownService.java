@@ -1,4 +1,4 @@
-package Main;
+package utils;
 
 public class CountDownService {
 

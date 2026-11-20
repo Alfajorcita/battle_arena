@@ -1,5 +1,6 @@
-package Main;
+package services;
 
+import characters.Character;
 import java.util.Random;
 
 public class ComputerOpponent {
@@ -11,7 +12,8 @@ public class ComputerOpponent {
         this.random = new Random();
     }
 
-    public Character makeChoice(CharacterService characterService) {
+    public Character makeChoice(CharacterService
+                                        characterService) {
 
         var available = characterService.getAvailableCharacters();
 
@@ -19,16 +21,13 @@ public class ComputerOpponent {
             throw new IllegalStateException("There is no more characters to chose!");
         }
 
-        int randomIndex = random.nextInt(available.size()); // tar fram en random index från storleken på listan
-
-        this.character = available.remove(randomIndex); // hämtar och tar bort karaktären från listan så den är "låst" till datorn
-
+        int randomIndex = random.nextInt(available.size());
+        this.character = available.remove(randomIndex);
         return this.character;
     }
 
     public Character getCharacter() {
         return character;
     }
-
 
 }

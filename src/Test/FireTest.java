@@ -1,8 +1,8 @@
 package Test;
 
 
-import Main.Fire;
-import Main.SpecialAbility;
+import characters.types.Fire;
+import characters.abilities.SpecialAbility;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 

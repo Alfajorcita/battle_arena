@@ -1,5 +1,6 @@
-package Main;
+package services;
 
+import models.User;
 import java.util.HashMap;
 
 public class UserService {

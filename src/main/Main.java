@@ -1,5 +1,8 @@
-package Main;
+package main;
 
+import game.BattleManager;
+import models.User;
+import services.UserService;
 import java.util.Scanner;
 
 public class Main {
@@ -23,20 +26,18 @@ public class Main {
                     if (user == null) {
                         System.out.println("Enter your battle alias: ");
 
-                        String name = scanner.nextLine();
+                        String name = scanner.nextLine().trim();
                         user = new User(name);
                         userService.addUser(user);
                         System.out.println("*=*=*=" + user.getUserName() + " has been added*=*=*=");
-                    } else {
-                        GameManager.chooseCharacter(scanner);
                     }
-                }
+                        BattleManager.chooseCharacter(scanner);
+                    }
                 case "2" -> {
                     System.out.println("Quitting game...");
                     scanner.close();
                     return;
                 }
-
                 default -> System.out.println(
                         "Invalid choice. Enter 1 or 2.");
             }

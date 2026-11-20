@@ -1,6 +1,7 @@
-package Main;
+package characters.types;
 
-import java.util.Random;
+import characters.Character;
+import characters.abilities.SpecialAbility;
 
 public class Fire extends Character {
 
