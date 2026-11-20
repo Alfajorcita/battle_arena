@@ -23,15 +23,13 @@ public class Main {
                     if (user == null) {
                         System.out.println("Enter your battle alias: ");
 
-                        String name = scanner.nextLine().trim();
+                        String name = scanner.nextLine();
                         user = new User(name);
                         userService.addUser(user);
-                        System.out.println("*=*=*= " + user.getUserName() + " has been added *=*=*=");
+                        System.out.println("*=*=*=" + user.getUserName() + " has been added*=*=*=");
+                    } else {
+                        GameManager.chooseCharacter(scanner);
                     }
-                    // tog bort else
-
-                    GameManager.chooseCharacter(scanner);
-
                 }
                 case "2" -> {
                     System.out.println("Quitting game...");
