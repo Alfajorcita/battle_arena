@@ -28,10 +28,11 @@ public class GameManager {
 
         Character opponent = new ComputerOpponent().makeChoice(characterService);
 
-        System.out.println("_______________________________________");
+        System.out.println("─".repeat(40));
         System.out.println("You chose: " + participant.getName());
         System.out.println("Computer chose: " + opponent.getName());
-        System.out.println("_______________________________________");
+        System.out.println("─".repeat(40));
+
 
         startGame(scanner, participant, opponent);
     }

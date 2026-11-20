@@ -16,6 +16,8 @@ public class CharacterService {
         availableCharacters.add(new Water("Coral", 65, 9,22, SpecialAbility.HEALING_TIDE));
     }
 
+
+
     public ArrayList<Character> getAvailableCharacters() {
         return availableCharacters;
     }

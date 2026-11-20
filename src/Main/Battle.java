@@ -34,7 +34,7 @@ public class Battle {
         int round = 1;
 
         while (participant.isAlive() && opponent.isAlive()) {
-            System.out.println("____________________________________________________________________");
+            System.out.println("─".repeat(40));
             System.out.println("ROUND " + round);
 
             for (int turn = 0; turn < 2; turn++) {
@@ -62,14 +62,14 @@ public class Battle {
             }
 
             // Skriv ut bådas HP i slutet av rundan
-            System.out.println("____________________________________________________________________");
+            System.out.println("─".repeat(40));
             System.out.println(participant.getName() + " current HP: " + participant.getHp());
             System.out.println(opponent.getName() + " current HP: " + opponent.getHp());
             round++;
         }
 
-        System.out.println("____________________________________________________________________");
-        System.out.println("\n---Battle has ended---");
+        System.out.println("─".repeat(40));
+        System.out.println("\n--- Battle has ended ---");
         System.out.println("*=*=* " + currentPlayer.getName() + " wins the battle! *=*=*");
 
         if (!participant.isAlive()) {
