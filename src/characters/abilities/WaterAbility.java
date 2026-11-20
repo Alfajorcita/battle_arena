@@ -1,7 +1,7 @@
 package characters.abilities;
 
 public enum WaterAbility {
-    HEALING (5,2);
+    HEALING (18,24);
 
     private final int Max_Effect;
     private final int Min_Effect;

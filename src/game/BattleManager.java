@@ -4,7 +4,7 @@ import characters.Character;
 import services.CharacterService;
 import services.ComputerOpponent;
 import utils.CountDownService;
-
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class BattleManager {
@@ -13,23 +13,25 @@ public class BattleManager {
         CharacterService characterService = new CharacterService();
         characterService.createCharacters();
 
+        ArrayList<Character> characters = characterService.getAvailableCharacters();
+
         System.out.println("\nChoose your character: ");
-        System.out.println("\n1. Pyro • 90 HP • Fire Escape"); // ta bort hårdkodningen! skriva ut damage min/max?
-        System.out.println("2. Coral • 85 HP • Healing Tide");
-        System.out.println("3. Terra • 95 HP • Earth Absorb");
-        System.out.println("4. Back to menu");
+        for (int i = 0; i < characters.size(); i++) {
+            Character character = characters.get(i);
+            System.out.println((i + 1) + ". " + character.getName() +
+                    " • " + character.getHp() + " HP" +
+                    " • Damage: " + character.getMinDamage() + "-" + character.getMaxDamage() +
+                    " • " + character.getAbility());
+        }
+        int backOption = characters.size() + 1;
+        System.out.println(backOption + ". Back to menu");
 
-        int choice = readChoice(scanner, 4);
-        if (choice == 4) return;
+        int choice = readChoice(scanner, backOption);
+        if (choice == backOption) return;
 
-        String name = switch (choice) {
-            case 1 -> "Pyro";
-            case 2 -> "Coral";
-            case 3 -> "Terra";
-            default -> throw new IllegalStateException();
-        };
+        String selectedName = characters.get(choice - 1).getName();
 
-        Character participant = characterService.selectCharacter(name);
+        Character participant = characterService.selectCharacter(selectedName);
 
         Character opponent = new ComputerOpponent().makeChoice(characterService);
 

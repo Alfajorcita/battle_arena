@@ -3,8 +3,8 @@ package characters.abilities;
 public enum ShieldStats {
 
     DEFAULT_SHIELD(0),
-    MIN_DEFEND(5),
-    MAX_DEFEND(10);
+    MIN_DEFEND(18),
+    MAX_DEFEND(24);
 
     private final int value;
 

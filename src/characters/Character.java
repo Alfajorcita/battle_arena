@@ -35,6 +35,14 @@ public abstract class Character implements SpecialAbilityUser {
         return ability;
     }
 
+    public int getMinDamage() {
+        return minDamage;
+    }
+
+    public int getMaxDamage() {
+        return maxDamage;
+    }
+
     public int attack() {
         int damage = random.nextInt(minDamage, maxDamage + 1);
         return damage;
