@@ -1,6 +1,6 @@
-package Main;
+package utils;
 
-public class CountDown implements Runnable{
+public class CountDown implements Runnable {
 
     @Override
     public void run() {
@@ -8,8 +8,7 @@ public class CountDown implements Runnable{
             System.out.println(i);
             try {
                 Thread.sleep(500);
-            }
-            catch (InterruptedException e) {
+            } catch (InterruptedException e) {
 
                 throw new RuntimeException(e);
             }

@@ -1,8 +1,8 @@
 package Test;
 
-import Main.Earth;
-import Main.ShieldStats;
-import Main.SpecialAbility;
+import characters.types.Earth;
+import characters.abilities.ShieldStats;
+import characters.abilities.SpecialAbility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

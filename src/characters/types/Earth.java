@@ -1,4 +1,8 @@
-package Main;
+package characters.types;
+
+import characters.Character;
+import characters.abilities.ShieldStats;
+import characters.abilities.SpecialAbility;
 
 public class Earth extends Character {
 
@@ -14,13 +18,13 @@ public class Earth extends Character {
         int max = ShieldStats.MAX_DEFEND.getValue();
 
         int defend = random.nextInt(min, max + 1);
-        this.shield = defend;  // ändrad så att ny sköld ersätter den gamla, så det inte går att lägga flera sköldar på hög ifall spelaren väljer detta varje omgång
+        this.shield = defend;
 
         abilityPrint("to block " + defend + " damage at next attack");
     }
 
     @Override
-    public int takeDamage(int damage){
+    public int takeDamage(int damage) {
         int actualDamage = damage - shield;
         if (actualDamage < ShieldStats.DEFAULT_SHIELD.getValue()) {
             actualDamage = ShieldStats.DEFAULT_SHIELD.getValue();

@@ -1,5 +1,7 @@
-package Main;
+package game;
 
+import characters.Character;
+import utils.SoundFX;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -40,7 +42,7 @@ public class Battle {
             for (int turn = 0; turn < 2; turn++) {
                 Character defender = (currentPlayer == participant) ? opponent : participant;
                 System.out.println("\n--- " + currentPlayer.getName() + "'s turn ---");
-                int choice = (currentPlayer == participant) ? GameManager.turnMenu(scanner) : new Random().nextInt(1, 3);
+                int choice = (currentPlayer == participant) ? BattleManager.turnMenu(scanner) : new Random().nextInt(1, 3);
 
                 if (choice == 1) {
                     System.out.println(currentPlayer.getName() + " chose Attack");

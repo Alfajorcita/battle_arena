@@ -1,7 +1,7 @@
 package Test;
 
-import Main.SpecialAbility;
-import Main.Water;
+import characters.abilities.SpecialAbility;
+import characters.types.Water;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

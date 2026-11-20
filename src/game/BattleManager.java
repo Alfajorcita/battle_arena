@@ -1,8 +1,13 @@
-package Main;
+package game;
+
+import characters.Character;
+import services.CharacterService;
+import services.ComputerOpponent;
+import utils.CountDownService;
 
 import java.util.Scanner;
 
-public class GameManager {
+public class BattleManager {
 
     public static void chooseCharacter(Scanner scanner) {
         CharacterService characterService = new CharacterService();
