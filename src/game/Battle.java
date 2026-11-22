@@ -33,66 +33,61 @@ public class Battle {
     }
 
     public void startBattle() {
-
         Character currentPlayer = chooseFirstPlayer();
+        Character defender = (currentPlayer == participant) ? opponent : participant;
         int round = 1;
 
         while (participant.isAlive() && opponent.isAlive()) {
 
             ConsolePrinter.printRound(round);
+            playTurn(currentPlayer, defender);
 
-            for (int turn = 0; turn < 2; turn++) {
-
-                Character defender =
-                        (currentPlayer == participant) ? opponent : participant;
-
-                ConsolePrinter.printTurn(currentPlayer.getName());
-
-                int choice = (currentPlayer == participant)
-                        ? BattleManager.turnMenu(scanner)
-                        : new Random().nextInt(1, 3);
-
-                if (choice == 1) {
-
-                    ConsolePrinter.printAttackChoice(currentPlayer.getName());
-
-                    int hpBefore = defender.getHp();
-                    int damage = currentPlayer.attack();
-
-                    defender.takeDamage(damage);
-
-                    int actualDamage = hpBefore - defender.getHp();
-
-                    currentPlayer.attackPrint(actualDamage);
-
-                } else if (choice == 2) {
-
-                    ConsolePrinter.printSpecialChoice(currentPlayer.getName());
-                    currentPlayer.specialAbility();
-                }
-
-                if (!defender.isAlive()) {
-                    break;
-                }
-
-                currentPlayer = defender;
+            if (defender.isAlive()) {
+                playTurn(defender, currentPlayer);
             }
 
             ConsolePrinter.printLine();
-
             ConsolePrinter.printCurrentHp(
                     participant.getName(), participant.getHp()
             );
-
             ConsolePrinter.printCurrentHp(
                     opponent.getName(), opponent.getHp()
             );
 
             round++;
         }
+        finishBattle();
 
+    }
+
+    public void playTurn(Character currentPlayer, Character defender) {
+        ConsolePrinter.printTurn(currentPlayer.getName());
+
+        int choice = (currentPlayer == participant)
+                ? BattleManager.turnMenu(scanner)
+                : new Random().nextInt(1, 3);
+
+        if (choice == 1) {
+            ConsolePrinter.printAttackChoice(currentPlayer.getName());
+
+            int hpBefore = defender.getHp();
+            int damage = currentPlayer.attack();
+
+            defender.takeDamage(damage);
+
+            int actualDamage = hpBefore - defender.getHp();
+
+            currentPlayer.attackPrint(actualDamage);
+
+        } else if (choice == 2) {
+
+            ConsolePrinter.printSpecialChoice(currentPlayer.getName());
+            currentPlayer.specialAbility();
+        }
+    }
+
+    public void finishBattle() {
         Character winner = participant.isAlive() ? participant : opponent;
-
         ConsolePrinter.printBattleResult(winner.getName());
 
         if (!participant.isAlive()) {
