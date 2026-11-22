@@ -11,11 +11,13 @@ public class Battle {
     private Character participant;
     private Character opponent;
     private Scanner scanner;
+    private String user;
 
-    public Battle(Character participant, Character opponent, Scanner scanner) {
+    public Battle(Character participant, Character opponent, Scanner scanner, String userName) {
         this.participant = participant;
         this.opponent = opponent;
         this.scanner = scanner;
+        this.user = userName;
     }
 
     public Character chooseFirstPlayer() {
@@ -27,7 +29,7 @@ public class Battle {
             ConsolePrinter.printFirstPlayer(participant.getName());
             return participant;
         } else {
-            ConsolePrinter.printFirstPlayer("Computer");
+            ConsolePrinter.printFirstPlayer(opponent.getName());
             return opponent;
         }
     }

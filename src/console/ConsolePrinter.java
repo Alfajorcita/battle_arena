@@ -101,13 +101,15 @@ public class ConsolePrinter {
         System.out.println(name + " current HP: " + hp);
     }
 
-    public static void printBattleResult(String winner) {
+    public static void printBattleResult(String winner, String user) {
         printLine();
         System.out.println("\n--- Battle has ended ---");
         System.out.println(
                 "*=*=* " + winner + " wins the battle! *=*=*"
         );
     }
+
+
     }
 
 
