@@ -6,8 +6,6 @@ import services.CharacterService;
 import java.util.ArrayList;
 import services.ComputerOpponent;
 import utils.CountDownService;
-
-import java.util.ArrayList;
 import java.util.Scanner;
 
     public class BattleManager {

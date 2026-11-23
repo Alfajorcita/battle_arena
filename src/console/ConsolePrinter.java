@@ -115,7 +115,7 @@ public class ConsolePrinter {
         printLine();
         System.out.println("\n--- Battle has ended ---");
         System.out.println(
-                "*=*=* " + winner + " wins the battle! *=*=*"
+                "*=*=* " + winner + " wins the battle! *=*=*"   // ändra till namn eller computer för den som vinner
         );
     }
     }
