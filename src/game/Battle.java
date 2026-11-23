@@ -19,7 +19,6 @@ public class Battle {
     }
 
     public Character chooseFirstPlayer() {
-
         Random random = new Random();
         int randomCharacter = random.nextInt(2);
 

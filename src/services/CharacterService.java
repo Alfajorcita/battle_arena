@@ -17,9 +17,9 @@ public class CharacterService {
     }
 
     public void createCharacters() {//kanske by byter namn
-        availableCharacters.add(new Earth("Terra", 70, 15, 25, SpecialAbility.EARTH_ABSORB));
-        availableCharacters.add(new Fire("Pyro", 80, 10, 25, SpecialAbility.FIRE_ESCAPE));
-        availableCharacters.add(new Water("Coral", 65, 9, 22, SpecialAbility.HEALING_TIDE));
+        availableCharacters.add(new Earth("Terra", 85, 14, 20, SpecialAbility.EARTH_ABSORB));
+        availableCharacters.add(new Fire("Pyro", 75, 16, 26, SpecialAbility.FIRE_ESCAPE));
+        availableCharacters.add(new Water("Coral", 95, 12, 18, SpecialAbility.HEALING_TIDE));
     }
 
 

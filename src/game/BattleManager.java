@@ -3,9 +3,11 @@ package game;
 import characters.Character;
 import console.ConsolePrinter;
 import services.CharacterService;
+import java.util.ArrayList;
 import services.ComputerOpponent;
 import utils.CountDownService;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
     public class BattleManager {
@@ -13,22 +15,18 @@ import java.util.Scanner;
         public static void chooseCharacter(Scanner scanner) {
             CharacterService characterService = new CharacterService();
             characterService.createCharacters();
+            ArrayList<Character> characters = characterService.getAvailableCharacters();
 
-            ConsolePrinter.printCharacterMenu();
+            ConsolePrinter.printCharacterMenu(characters);
 
-            int choice = readChoice(scanner, 4);
-            if (choice == 4) return;
+            int backOption = characters.size() + 1;
+            int choice = readChoice(scanner, backOption);
+            if (choice == backOption) return;
 
-            String name = switch (choice) {
-                case 1 -> "Pyro";
-                case 2 -> "Coral";
-                case 3 -> "Terra";
-                default -> throw new IllegalStateException();
-            };
+            String selectedName = characters.get(choice - 1).getName();
 
-            Character participant = characterService.selectCharacter(name);
-            Character opponent =
-                    new ComputerOpponent().makeChoice(characterService);
+            Character participant = characterService.selectCharacter(selectedName);
+            Character opponent = new ComputerOpponent().makeChoice(characterService);
 
             ConsolePrinter.printCharacterSelection(
                     participant.getName(), opponent.getName()

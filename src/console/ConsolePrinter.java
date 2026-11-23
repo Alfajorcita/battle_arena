@@ -1,5 +1,9 @@
 package console;
 
+import java.util.ArrayList;
+import services.CharacterService;
+import characters.Character;
+
 public class ConsolePrinter {
 
     private static final String RED = "\u001B[31m";
@@ -34,18 +38,24 @@ public class ConsolePrinter {
         System.out.println("Invalid choice. Enter 1 or 2.");
     }
 
-    public static void printCharacterMenu() {
+    public static void printCharacterMenu(ArrayList<Character> characters) {
+
         System.out.println("\nChoose your character: ");
-        System.out.println("\n1. Pyro • 90 HP • Fire Escape");
-        System.out.println("2. Coral • 85 HP • Healing Tide");
-        System.out.println("3. Terra • 95 HP • Earth Absorb");
-        System.out.println("4. Back to menu");
+        for (int i = 0; i < characters.size(); i++) {
+            Character character = characters.get(i);
+            System.out.println((i + 1) + ". " + character.getName() +
+                    " • " + character.getHp() + " HP" +
+                    " • Damage: " + character.getMinDamage() + "-" + character.getMaxDamage() +
+                    " • " + character.getAbility());
+        }
+        int backOption = characters.size() + 1;
+        System.out.println(backOption + ". Back to menu");
     }
 
-    public static void printCharacterSelection( String participant, String opponent) {
+    public static void printCharacterSelection(String participantName, String opponentName) {
         printLine();
-        System.out.println("You chose: " + participant);
-        System.out.println("Computer chose: " + opponent);
+        System.out.println("You chose: " + participantName);
+        System.out.println("Computer chose: " + opponentName);
         printLine();
     }
 
