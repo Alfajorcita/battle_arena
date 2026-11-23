@@ -1,9 +1,11 @@
 package main;
 
+import console.ConsolePrinter;
 import game.BattleManager;
 import models.User;
 import services.UserService;
 import java.util.Scanner;
+
 
 public class Main {
 
@@ -12,34 +14,37 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         UserService userService = new UserService();
 
-        System.out.println("\n*=*=*= Battle Arena Elements *=*=*=");
+        ConsolePrinter.printWelcome();
         User user = null;
 
         while (true) {
-            System.out.println("\n1. Start New Game");
-            System.out.println("2. Exit Game");
+
+            ConsolePrinter.printMainMenu();
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
 
                 case "1" -> {
                     if (user == null) {
-                        System.out.println("Enter your battle alias: ");
+                        ConsolePrinter.printAliasPrompt();
 
                         String name = scanner.nextLine().trim();
                         user = new User(name);
                         userService.addUser(user);
-                        System.out.println("*=*=*=" + user.getUserName() + " has been added*=*=*=");
+
+                        ConsolePrinter.printUserAdded(user.getUserName());
                     }
-                        BattleManager.chooseCharacter(scanner);
-                    }
+
+                    BattleManager.chooseCharacter(scanner);
+                }
+
                 case "2" -> {
-                    System.out.println("Quitting game...");
+                    ConsolePrinter.printGoodbye();
                     scanner.close();
                     return;
                 }
-                default -> System.out.println(
-                        "Invalid choice. Enter 1 or 2.");
+
+                default -> ConsolePrinter.printInvalidChoice(2);
             }
         }
     }

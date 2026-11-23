@@ -1,0 +1,124 @@
+package console;
+
+import java.util.ArrayList;
+import services.CharacterService;
+import characters.Character;
+
+public class ConsolePrinter {
+
+    private static final String RED = "\u001B[31m";
+    private static final String RESET = "\u001B[0m";
+
+    public static String printSeparator() {
+        return "*=*=*=";
+    }
+
+    public static void printWelcome() {
+        System.out.println(printSeparator() + "Battle Arena Elements" + printSeparator());
+    }
+
+    public static void printMainMenu() {
+        System.out.println("\n1. Start New Game");
+        System.out.println("2. Exit Game");
+    }
+
+    public static void printAliasPrompt() {
+        System.out.println("Enter your battle alias: ");
+    }
+
+    public static void dividingLine() {
+        System.out.println("------------------------------------");
+    }
+
+    public static void printGoodbye() {
+        System.out.println("Quitting game...");
+    }
+
+    public static void printInvalidChoice() {
+        System.out.println("Invalid choice. Enter 1 or 2.");
+    }
+
+    public static void printCharacterMenu(ArrayList<Character> characters) {
+
+        System.out.println("\nChoose your character: ");
+        for (int i = 0; i < characters.size(); i++) {
+            Character character = characters.get(i);
+            System.out.println((i + 1) + ". " + character.getName() +
+                    " • " + character.getHp() + " HP" +
+                    " • Damage: " + character.getMinDamage() + "-" + character.getMaxDamage() +
+                    " • " + character.getAbility());
+        }
+        int backOption = characters.size() + 1;
+        System.out.println(backOption + ". Back to menu");
+    }
+
+    public static void printCharacterSelection(String participantName, String opponentName) {
+        printLine();
+        System.out.println("You chose: " + participantName);
+        System.out.println("Computer chose: " + opponentName);
+        printLine();
+    }
+
+    public static void printStartBattleMenu() {
+        System.out.println("1. Start Battle");
+        System.out.println("2. Go back to menu");
+
+    }
+
+    public static void printTurnMenu() {
+        System.out.println("1. Attack");
+        System.out.println("2. Special ability");
+    }
+
+    public static void printInvalidChoice(int max) {
+        System.out.println("Invalid choice. Enter 1 to " + max + ".");
+    }
+
+    public static void printLine() {
+        System.out.println("─".repeat(40));
+    }
+
+    public static void printGameOver() {
+        System.out.println(RED + "Game over! Try again!" + RESET);
+    }
+
+    public static void printUserAdded(String name) {
+            System.out.println( printSeparator() + name  + " has been added" + printSeparator());
+    }
+
+    public static void printFirstPlayer(String name) {
+        System.out.println(name + " starts!");
+    }
+
+    public static void printRound(int round) {
+        printLine();
+        System.out.println("ROUND " + round);
+    }
+
+    public static void printTurn(String name) {
+        System.out.println("\n--- " + name + "'s turn ---");
+    }
+
+    public static void printAttackChoice(String name) {
+        System.out.println(name + " chose Attack");
+    }
+
+    public static void printSpecialChoice(String name) {
+        System.out.println(name + " chose Specialability");
+    }
+
+    public static void printCurrentHp(String name, int hp) {
+        System.out.println(name + " current HP: " + hp);
+    }
+
+    public static void printBattleResult(String winner) {
+        printLine();
+        System.out.println("\n--- Battle has ended ---");
+        System.out.println(
+                "*=*=* " + winner + " wins the battle! *=*=*"   // ändra till namn eller computer för den som vinner
+        );
+    }
+    }
+
+
+
