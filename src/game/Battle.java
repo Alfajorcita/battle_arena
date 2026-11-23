@@ -11,11 +11,13 @@ public class Battle {
     private Character participant;
     private Character opponent;
     private Scanner scanner;
+    private String name;
 
-    public Battle(Character participant, Character opponent, Scanner scanner) {
+    public Battle(Character participant, Character opponent, Scanner scanner, String name) {
         this.participant = participant;
         this.opponent = opponent;
         this.scanner = scanner;
+        this.name = name;
     }
 
     public Character chooseFirstPlayer() {
@@ -87,17 +89,18 @@ public class Battle {
 
     public void finishBattle() {
         Character winner = participant.isAlive() ? participant : opponent;
-        ConsolePrinter.printBattleResult(winner.getName());
 
-        if (!participant.isAlive()) {
+        if (participant.isAlive()) {
+            ConsolePrinter.printBattleResult(winner.getName(), name);
+            SoundFX.winningSound();
+        } else {
+            ConsolePrinter.printBattleResult(winner.getName(), "Computer");
             ConsolePrinter.printGameOver();
             SoundFX.gameOverSound();
-        } else {
-            SoundFX.winningSound();
         }
     }
-}
 
+}
 
 
 
