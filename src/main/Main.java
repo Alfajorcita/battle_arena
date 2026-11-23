@@ -27,16 +27,20 @@ public class Main {
                 case "1" -> {
                     if (user == null) {
                         ConsolePrinter.printAliasPrompt();
-
                         String name = scanner.nextLine().trim();
-                        user = new User(name);
-                        userService.addUser(user);
 
+                        if (name.isEmpty()) {
+                            name = ConsolePrinter.defaultName();
+                        }
+                        user = new User(name);
+
+                        userService.addUser(user);
                         ConsolePrinter.printUserAdded(user.getUserName());
                     }
 
                     BattleManager.chooseCharacter(scanner);
                 }
+
 
                 case "2" -> {
                     ConsolePrinter.printGoodbye();
