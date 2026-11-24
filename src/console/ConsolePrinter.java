@@ -26,6 +26,10 @@ public class ConsolePrinter {
         System.out.println("Enter your battle alias: ");
     }
 
+    public static String defaultName(){
+        return "Player 1";
+    }
+
     public static void dividingLine() {
         System.out.println("------------------------------------");
     }
