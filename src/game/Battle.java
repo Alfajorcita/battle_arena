@@ -28,7 +28,7 @@ public class Battle {
             ConsolePrinter.printFirstPlayer(participant.getName());
             return participant;
         } else {
-            ConsolePrinter.printFirstPlayer("Computer");
+            ConsolePrinter.printFirstPlayer(opponent.getName());
             return opponent;
         }
     }
@@ -94,7 +94,7 @@ public class Battle {
             ConsolePrinter.printBattleResult(winner.getName(), name);
             SoundFX.winningSound();
         } else {
-            ConsolePrinter.printBattleResult(winner.getName(), "Computer");
+            ConsolePrinter.printBattleResult(winner.getName(), opponent.getName());
             ConsolePrinter.printGameOver();
             SoundFX.gameOverSound();
         }

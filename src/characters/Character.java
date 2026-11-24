@@ -12,6 +12,7 @@ public abstract class Character implements SpecialAbilityUser {
     private int maxDamage;
     private SpecialAbility ability;
     protected Random random;
+    private int MIN_HP = 0;
 
     public Character(String name, int hp, int minDamage,
                      int maxDamage, SpecialAbility ability) {
@@ -51,23 +52,23 @@ public abstract class Character implements SpecialAbilityUser {
     public abstract void specialAbility();
 
     public boolean isAlive() {
-        return hp > 0;
+        return hp > MIN_HP;
     }
 
     public int takeDamage(int damage) {
         hp = hp - damage;
-        if (hp < 0) {
-            hp = 0;
+        if (hp < MIN_HP) {
+            hp = MIN_HP;
         }
         return hp;
     }
 
     public void attackPrint(int damage) {
-        System.out.println(this.name + " use attack and does " + damage + " damage");
+        System.out.println(this.name + " uses attack and does " + damage + " damage");
     }
 
     public void abilityPrint(String effectDescription) {
-        System.out.println(this.name + " use " + this.ability + " " + effectDescription);
+        System.out.println(this.name + " uses " + this.ability + " " + effectDescription);
 
     }
 
