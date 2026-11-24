@@ -117,7 +117,7 @@ public class ConsolePrinter {
 
     public static void printBattleResult(String winner, String name) {
         printLine();
-        System.out.println("\n--- Battle has ended ---");
+        System.out.println(RED + "\n--- Battle has ended ---" + RESET);
         System.out.println("*=*=* " + name +
                 " wins the battle with " + winner + "! *=*=*");
     }
