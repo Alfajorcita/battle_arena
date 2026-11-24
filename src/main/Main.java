@@ -41,8 +41,12 @@ public class Main {
                     BattleManager.chooseCharacter(scanner, user.getUserName());
                 }
 
-
                 case "2" -> {
+                    //metod matchhistorik
+                }
+
+
+                case "3" -> {
                     ConsolePrinter.printGoodbye();
                     scanner.close();
                     return;

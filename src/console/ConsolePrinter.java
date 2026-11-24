@@ -19,7 +19,8 @@ public class ConsolePrinter {
 
     public static void printMainMenu() {
         System.out.println("\n1. Start New Game");
-        System.out.println("2. Exit Game");
+        System.out.println("2. Show Match History");
+        System.out.println("3. Exit Game");
     }
 
     public static void printAliasPrompt() {
