@@ -10,7 +10,7 @@ import java.util.Scanner;
 
     public class BattleManager {
 
-        public static void chooseCharacter(Scanner scanner) {
+        public static void chooseCharacter(Scanner scanner, String name) {
             CharacterService characterService = new CharacterService();
             characterService.createCharacters();
             ArrayList<Character> characters = characterService.getAvailableCharacters();
@@ -30,17 +30,18 @@ import java.util.Scanner;
                     participant.getName(), opponent.getName()
             );
 
-            startGame(scanner, participant, opponent);
+            startGame(scanner, participant, opponent, name);
         }
 
         public static void startGame(Scanner scanner,
                                      Character participant,
-                                     Character opponent) {
+                                     Character opponent,
+                                     String name) {
 
             ConsolePrinter.printStartBattleMenu();
 
             if (readChoice(scanner, 2) == 1) {
-                Battle battle = new Battle(participant, opponent, scanner);
+                Battle battle = new Battle(participant, opponent, scanner, name);
                 CountDownService.countDown();
                 battle.startBattle();
             }

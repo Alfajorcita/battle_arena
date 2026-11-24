@@ -115,14 +115,12 @@ public class ConsolePrinter {
         System.out.println(name + " current HP: " + hp);
     }
 
-    public static void printBattleResult(String winner) {
+    public static void printBattleResult(String winner, String name) {
         printLine();
         System.out.println("\n--- Battle has ended ---");
-        System.out.println(
-                "*=*=* " + winner + " wins the battle! *=*=*"   // ändra till namn eller computer för den som vinner
-        );
+        System.out.println("*=*=* " + name +
+                " wins the battle with " + winner + "! *=*=*");
     }
-    }
-
+}
 
 
