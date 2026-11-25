@@ -6,9 +6,17 @@ import services.CharacterService;
 import java.util.ArrayList;
 import services.ComputerOpponent;
 import utils.CountDownService;
+
+import java.util.List;
 import java.util.Scanner;
 
     public class BattleManager {
+
+       private static  List<Battle> matches  = new ArrayList<>();
+
+        public static List<Battle> getMatches() {
+            return matches;
+        }
 
         public static void chooseCharacter(Scanner scanner, String name) {
             CharacterService characterService = new CharacterService();
@@ -24,26 +32,29 @@ import java.util.Scanner;
             String selectedName = characters.get(choice - 1).getName();
 
             Character participant = characterService.selectCharacter(selectedName);
-            Character opponent = new ComputerOpponent().makeChoice(characterService);
+
+            ComputerOpponent computer = new ComputerOpponent();
+            computer.makeChoice(characterService);
 
             ConsolePrinter.printCharacterSelection(
-                    participant.getName(), opponent.getName()
+                    participant.getName(), computer.getCharacter().getName()
             );
 
-            startGame(scanner, participant, opponent, name);
+            startGame(scanner, participant, computer, name);
         }
 
         public static void startGame(Scanner scanner,
                                      Character participant,
-                                     Character opponent,
+                                     ComputerOpponent computer,
                                      String name) {
 
             ConsolePrinter.printStartBattleMenu();
 
             if (readChoice(scanner, 2) == 1) {
-                Battle battle = new Battle(participant, opponent, scanner, name);
+                Battle battle = new Battle(participant, computer, scanner, name);
                 CountDownService.countDown();
                 battle.startBattle();
+                matches.add(battle);
             }
         }
 

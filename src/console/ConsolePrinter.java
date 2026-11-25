@@ -1,6 +1,9 @@
 package console;
 
 import java.util.ArrayList;
+import java.util.List;
+
+import game.Battle;
 import services.CharacterService;
 import characters.Character;
 
@@ -122,6 +125,37 @@ public class ConsolePrinter {
         System.out.println("*=*=* " + name +
                 " wins the battle with " + winner + "! *=*=*");
     }
+
+
+    public static void printMatchHistory(List<Battle> matches) {
+
+    if (matches == null || matches.isEmpty()) {
+        System.out.println(RED + "No matches found!" + RESET);
+        return;
+    }
+
+    printLine();
+        System.out.println(printSeparator() + " Match History " + printSeparator());
+
+        // kolla utseende
+        for (int i = 0; i < matches.size(); i++) {
+            Battle battleRound = matches.get(i);
+            System.out.println("\nMATCH " + (i + 1) + " \n" + "Player: " + battleRound.getName() +
+                    " (" + battleRound.getParticipant().getName() + ")\n" +
+                    "Computer: (" + battleRound.getOpponent().getName() + ")\n" +
+                    "Winner: " + battleRound.getWinner().getName() + "\nROUNDS: " + battleRound.getRound());
+        }
+        printLine();
+
+
+    }
+
+
+
+
+
+
+
 }
 
 

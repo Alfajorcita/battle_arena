@@ -5,25 +5,49 @@ import console.ConsolePrinter;
 import utils.SoundFX;
 import java.util.Random;
 import java.util.Scanner;
+import services.ComputerOpponent;
 
 public class Battle {
 
     private Character participant;
-    private Character opponent;
+    private ComputerOpponent computer;
     private Scanner scanner;
     private String name;
+    private int round = 1;
+    private Character winner;
 
-    public Battle(Character participant, Character opponent, Scanner scanner, String name) {
+    public Battle(Character participant, ComputerOpponent computer, Scanner scanner, String name) {
         this.participant = participant;
-        this.opponent = opponent;
+        this.computer = computer;
         this.scanner = scanner;
         this.name = name;
+    }
+
+    public Character getWinner() {
+        return winner;
+    }
+
+    public Character getParticipant() {
+        return participant;
+    }
+
+    public Character getOpponent() {
+        return computer.getCharacter();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getRound() {
+        return round - 1;
+        // - 1 för att round++ är i slutet av loopen i startBattle vilket blir en runda för mycket som resultat
     }
 
     public Character chooseFirstPlayer() {
         Random random = new Random();
         int randomCharacter = random.nextInt(2);
-
+        Character opponent = computer.getCharacter();
         if (randomCharacter == 0) {
             ConsolePrinter.printFirstPlayer(participant.getName());
             return participant;
@@ -34,9 +58,9 @@ public class Battle {
     }
 
     public void startBattle() {
+        Character opponent = computer.getCharacter();
         Character currentPlayer = chooseFirstPlayer();
         Character defender = (currentPlayer == participant) ? opponent : participant;
-        int round = 1;
 
         while (participant.isAlive() && opponent.isAlive()) {
 
@@ -58,7 +82,6 @@ public class Battle {
             round++;
         }
         finishBattle();
-
     }
 
     public void playTurn(Character currentPlayer, Character defender) {
@@ -88,14 +111,17 @@ public class Battle {
     }
 
     public void finishBattle() {
+        Character opponent = computer.getCharacter();
         Character winner = participant.isAlive() ? participant : opponent;
 
         if (participant.isAlive()) {
             ConsolePrinter.printBattleResult(winner.getName(), name);
+            this.winner = participant;  // om användaren vinner sparas den som winnerName
             SoundFX.winningSound();
         } else {
-            ConsolePrinter.printBattleResult(winner.getName(), opponent.getName());
+            ConsolePrinter.printBattleResult(winner.getName(), computer.getName());
             ConsolePrinter.printGameOver();
+            this.winner = opponent;  // om computer vinner sparas den som winnerName
             SoundFX.gameOverSound();
         }
     }
