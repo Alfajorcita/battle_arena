@@ -1,8 +1,12 @@
 package console;
 
 import java.util.ArrayList;
+import java.util.List;
+
+import game.Battle;
 import services.CharacterService;
 import characters.Character;
+import services.ComputerOpponent;
 
 public class ConsolePrinter {
 
@@ -122,6 +126,46 @@ public class ConsolePrinter {
         System.out.println("*=*=* " + name +
                 " wins the battle with " + winner + "! *=*=*");
     }
+
+
+    public static void printMatchHistory(List<Battle> matches) {
+
+    if (matches == null || matches.isEmpty()) {
+        System.out.println(RED + "No matches found!" + RESET);
+        return;
+    }
+
+    printLine();
+        System.out.println(printSeparator() + " Match History " + printSeparator());
+
+        for (int i = 0; i < matches.size(); i++) {
+            Battle battleRound = matches.get(i);
+
+            boolean playerWon = battleRound.getWinner() == battleRound.getParticipant();  // kollar om matchens vinnare är samma objekt som spelarens karaktär
+            String playerBadge = playerWon ? "WINNER" : ""; // om playerWon är true/false visar den winner eller tomt
+            String opponentBadge = !playerWon ? "WINNER" : ""; // samma som ovan med opponent
+
+            String matchHeader = "MATCH " + (i + 1);
+            String roundsText = battleRound.getRound() + " ROUNDS"; // hämtar antalet rundor
+            String playerInfo = battleRound.getName() + " (" + battleRound.getParticipant().getName() + ")";
+            String opponentInfo = battleRound.getComputerName() + " (" + battleRound.getOpponent().getName() + ")";
+
+            System.out.printf("%n%-32s %10s%n", matchHeader, roundsText); // skriver ut första raden, 32 tecken bred, rounds 10 tecken bred
+            System.out.println("-------------------------------------------");
+            System.out.printf("%-12s %-20s %9s%n", "Player:", playerInfo, playerBadge); // skriver ut spelarens rad i tre kolumner
+            System.out.printf("%-12s %-20s %9s%n", "Opponent:", opponentInfo, opponentBadge);
+        }
+        printLine();
+
+
+    }
+
+
+
+
+
+
+
 }
 
 

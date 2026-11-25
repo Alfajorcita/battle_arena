@@ -7,6 +7,7 @@ public class ComputerOpponent {
 
     private Character character;
     private Random random;
+    private String name = "Computer";
 
     public ComputerOpponent() {
         this.random = new Random();
@@ -30,4 +31,7 @@ public class ComputerOpponent {
         return character;
     }
 
+    public String getName() {
+        return name;
+    }
 }

@@ -42,7 +42,7 @@ public class Main {
                 }
 
                 case "2" -> {
-                    //metod matchhistorik
+                    ConsolePrinter.printMatchHistory(BattleManager.getMatches());
                 }
 
 
@@ -52,7 +52,7 @@ public class Main {
                     return;
                 }
 
-                default -> ConsolePrinter.printInvalidChoice(2);
+                default -> ConsolePrinter.printInvalidChoice(3);
             }
         }
     }
