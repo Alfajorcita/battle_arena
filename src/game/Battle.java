@@ -44,6 +44,10 @@ public class Battle {
         // - 1 för att round++ är i slutet av loopen i startBattle vilket blir en runda för mycket som resultat
     }
 
+    public String  getComputerName() {
+        return computer.getName();
+    }
+
     public Character chooseFirstPlayer() {
         Random random = new Random();
         int randomCharacter = random.nextInt(2);

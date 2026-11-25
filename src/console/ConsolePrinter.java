@@ -6,6 +6,7 @@ import java.util.List;
 import game.Battle;
 import services.CharacterService;
 import characters.Character;
+import services.ComputerOpponent;
 
 public class ConsolePrinter {
 
@@ -137,13 +138,22 @@ public class ConsolePrinter {
     printLine();
         System.out.println(printSeparator() + " Match History " + printSeparator());
 
-        // kolla utseende
         for (int i = 0; i < matches.size(); i++) {
             Battle battleRound = matches.get(i);
-            System.out.println("\nMATCH " + (i + 1) + " \n" + "Player: " + battleRound.getName() +
-                    " (" + battleRound.getParticipant().getName() + ")\n" +
-                    "Computer: (" + battleRound.getOpponent().getName() + ")\n" +
-                    "Winner: " + battleRound.getWinner().getName() + "\nROUNDS: " + battleRound.getRound());
+
+            boolean playerWon = battleRound.getWinner() == battleRound.getParticipant();  // kollar om matchens vinnare är samma objekt som spelarens karaktär
+            String playerBadge = playerWon ? "WINNER" : ""; // om playerWon är true/false visar den winner eller tomt
+            String opponentBadge = !playerWon ? "WINNER" : ""; // samma som ovan med opponent
+
+            String matchHeader = "MATCH " + (i + 1);
+            String roundsText = battleRound.getRound() + " ROUNDS"; // hämtar antalet rundor
+            String playerInfo = battleRound.getName() + " (" + battleRound.getParticipant().getName() + ")";
+            String opponentInfo = battleRound.getComputerName() + " (" + battleRound.getOpponent().getName() + ")";
+
+            System.out.printf("%n%-32s %10s%n", matchHeader, roundsText); // skriver ut första raden, 32 tecken bred, rounds 10 tecken bred
+            System.out.println("-------------------------------------------");
+            System.out.printf("%-12s %-20s %9s%n", "Player:", playerInfo, playerBadge); // skriver ut spelarens rad i tre kolumner
+            System.out.printf("%-12s %-20s %9s%n", "Opponent:", opponentInfo, opponentBadge);
         }
         printLine();
 
