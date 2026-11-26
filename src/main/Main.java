@@ -38,7 +38,7 @@ public class Main {
                         ConsolePrinter.printUserAdded(user.getUserName());
                     }
 
-                    BattleManager.chooseCharacter(scanner, user.getUserName());
+                    BattleManager.chooseCharacterAndStartGame(scanner, user.getUserName());
                 }
 
                 case "2" -> {

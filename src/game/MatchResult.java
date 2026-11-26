@@ -49,6 +49,7 @@ public class MatchResult {
         return playerWon ? characterName : computerCharacter;
     }
 
+
     public String formatResult() {
         return playerName + " (" + characterName + ") vs "
                 + computerName + " (" + computerCharacter + ")"

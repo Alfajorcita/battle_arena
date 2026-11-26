@@ -7,6 +7,7 @@ import game.Battle;
 import services.CharacterService;
 import characters.Character;
 import services.ComputerOpponent;
+import game.MatchResult;
 
 public class ConsolePrinter {
 
@@ -128,7 +129,7 @@ public class ConsolePrinter {
     }
 
 
-    public static void printMatchHistory(List<Battle> matches) {
+    public static void printMatchHistory(List<MatchResult> matches) {
 
     if (matches == null || matches.isEmpty()) {
         System.out.println(RED + "No matches found!" + RESET);
@@ -139,31 +140,33 @@ public class ConsolePrinter {
         System.out.println(printSeparator() + " Match History " + printSeparator());
 
         for (int i = 0; i < matches.size(); i++) {
-            Battle battleRound = matches.get(i);
+            MatchResult result = matches.get(i);
 
-            boolean playerWon = battleRound.getWinner() == battleRound.getParticipant();  // kollar om matchens vinnare är samma objekt som spelarens karaktär
+            boolean playerWon = result.isPlayerWon(); // kollar om matchens vinnare är samma objekt som spelarens karaktär
+
             String playerBadge = playerWon ? "WINNER" : ""; // om playerWon är true/false visar den winner eller tomt
             String opponentBadge = !playerWon ? "WINNER" : ""; // samma som ovan med opponent
 
             String matchHeader = "MATCH " + (i + 1);
-            String roundsText = battleRound.getRound() + " ROUNDS"; // hämtar antalet rundor
-            String playerInfo = battleRound.getName() + " (" + battleRound.getParticipant().getName() + ")";
-            String opponentInfo = battleRound.getComputerName() + " (" + battleRound.getOpponent().getName() + ")";
+            String roundsText = result.getRound() + " ROUNDS"; // hämtar antalet rundor
+
+            String playerInfo = result.getPlayerName()
+                    + " (" + result.getCharacterName() + ")";
+
+            String opponentInfo = result.getComputerName()
+                    + " (" + result.getComputerCharacter() + ")";
 
             System.out.printf("%n%-32s %10s%n", matchHeader, roundsText); // skriver ut första raden, 32 tecken bred, rounds 10 tecken bred
-            ConsolePrinter.dividingLine();
+            dividingLine();
             System.out.printf("%-12s %-20s %9s%n", "Player:", playerInfo, playerBadge); // skriver ut spelarens rad i tre kolumner
             System.out.printf("%-12s %-20s %9s%n", "Opponent:", opponentInfo, opponentBadge);
         }
         printLine();
 
 
+
+
     }
-
-
-
-
-
 
 
 }
