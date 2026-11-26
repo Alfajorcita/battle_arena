@@ -3,8 +3,10 @@ package game;
 import characters.Character;
 import console.ConsolePrinter;
 import utils.SoundFX;
+
 import java.util.Random;
 import java.util.Scanner;
+
 import services.ComputerOpponent;
 
 public class Battle {
@@ -15,8 +17,10 @@ public class Battle {
     private String name;
     private int round = 1;
     private Character winner;
+    private MatchResult result;
 
-    public Battle(Character participant, ComputerOpponent computer, Scanner scanner, String name) {
+    public Battle(Character participant, ComputerOpponent computer,
+                  Scanner scanner, String name) {
         this.participant = participant;
         this.computer = computer;
         this.scanner = scanner;
@@ -41,17 +45,22 @@ public class Battle {
 
     public int getRound() {
         return round - 1;
-        // - 1 för att round++ är i slutet av loopen i startBattle vilket blir en runda för mycket som resultat
+
     }
 
-    public String  getComputerName() {
+    public String getComputerName() {
         return computer.getName();
+    }
+
+    public MatchResult getResult() {
+        return result;
     }
 
     public Character chooseFirstPlayer() {
         Random random = new Random();
         int randomCharacter = random.nextInt(2);
         Character opponent = computer.getCharacter();
+
         if (randomCharacter == 0) {
             ConsolePrinter.printFirstPlayer(participant.getName());
             return participant;
@@ -93,7 +102,7 @@ public class Battle {
         ConsolePrinter.printTurn(turnName);
 
         int choice = (currentPlayer == participant)
-                ? BattleManager.turnMenu(scanner)
+                ? BattleManager.readTurnChoice(scanner)
                 : new Random().nextInt(1, 3);
 
         if (choice == 1) {
@@ -116,44 +125,40 @@ public class Battle {
     }
 
     public void finishBattle() {
-        Character opponent = computer.getCharacter();
-        Character winner = participant.isAlive() ? participant : opponent;
 
-        if (participant.isAlive()) {
-            ConsolePrinter.printBattleResult(winner.getName(), name);
-            this.winner = participant;  // om användaren vinner sparas den som winnerName
+        Character opponent = computer.getCharacter();
+        boolean playerWon = participant.isAlive();
+
+        this.winner = playerWon ? participant : opponent;
+
+        result = new MatchResult(
+                name,
+                participant.getName(),
+                computer.getName(),
+                opponent.getName(),
+                playerWon,
+                getRound()
+        );
+
+        ConsolePrinter.printBattleResult(
+                result.getWinnerCharacter(),
+                result.getWinner()
+        );
+
+        if (playerWon) {
             SoundFX.winningSound();
         } else {
-            ConsolePrinter.printBattleResult(winner.getName(), computer.getName());
             ConsolePrinter.printGameOver();
-            this.winner = opponent;  // om computer vinner sparas den som winnerName
             SoundFX.gameOverSound();
         }
     }
 
-    public void sendResultToServer() {  //Lägga in slutet av startbattle Så det skickas vidare till client när spelet är slut?
-        String winner = participant.isAlive() ? getName() : getComputerName();
-
-        String matchResult = matchResult(
-                getName(),
-                getParticipant().getName(),
-                getComputerName(),
-                getOpponent().getName(),
-                winner,
-                getRound());
+    public void sendResultToServer() {
+        String matchResult = result.formatResult();
 
         // Anropa Clientmetod med matchresultatet så att klienten skickar det till servern.
     }
 
-    public static String matchResult(String playerName,String characterName,
-                                     String computerName, String computerCharacter,
-                                     String winner, int round ) {
-
-        return playerName + " (" + characterName + ") vs "
-                + computerName + " (" + computerCharacter + ")"
-                + " | Winner: " + winner
-                + " | Rounds: " + round;
-    }
 }
 
 

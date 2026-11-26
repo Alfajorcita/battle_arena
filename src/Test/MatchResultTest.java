@@ -1,6 +1,6 @@
 package Test;
 
-import game.Battle;
+import game.MatchResult;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -14,7 +14,9 @@ public class MatchResultTest {
             String expected = "Karro (Coral) vs Computer (Pyro) | Winner: Karro | Rounds: 4";
 
             // Act – kör metoden med matchens parametrar, vi har egna påhittade
-            String actual = Battle.matchResult("Karro", "Coral", "Computer", "Pyro", "Karro", 4);
+            MatchResult result = new MatchResult("Karro", "Coral", "Computer", "Pyro", true, 4);
+
+            String actual = result.formatResult();
 
             // Assert – jämför
             assertEquals(expected, actual);

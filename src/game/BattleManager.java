@@ -12,13 +12,13 @@ import java.util.Scanner;
 
     public class BattleManager {
 
-       private static  List<Battle> matches  = new ArrayList<>();
+        private static final List<MatchResult> matches = new ArrayList<>();
 
-        public static List<Battle> getMatches() {
+        public static List<MatchResult>  getMatches() {
             return matches;
         }
 
-        public static void chooseCharacter(Scanner scanner, String name) {
+        public static void chooseCharacterAndStartGame(Scanner scanner, String name) {
             CharacterService characterService = new CharacterService();
             characterService.createCharacters();
             ArrayList<Character> characters = characterService.getAvailableCharacters();
@@ -26,7 +26,7 @@ import java.util.Scanner;
             ConsolePrinter.printCharacterMenu(characters);
 
             int backOption = characters.size() + 1;
-            int choice = readChoice(scanner, backOption);
+            int choice = readValidChoice(scanner, backOption);
             if (choice == backOption) return;
 
             String selectedName = characters.get(choice - 1).getName();
@@ -40,30 +40,30 @@ import java.util.Scanner;
                     participant.getName(), computer.getCharacter().getName()
             );
 
-            startGame(scanner, participant, computer, name);
+            prepareAndStartBattle(scanner, participant, computer, name);
         }
 
-        public static void startGame(Scanner scanner,
-                                     Character participant,
-                                     ComputerOpponent computer,
-                                     String name) {
+        public static void prepareAndStartBattle(Scanner scanner,
+                                                 Character participant,
+                                                 ComputerOpponent computer,
+                                                 String name) {
 
             ConsolePrinter.printStartBattleMenu();
 
-            if (readChoice(scanner, 2) == 1) {
+            if (readValidChoice(scanner, 2) == 1) {
                 Battle battle = new Battle(participant, computer, scanner, name);
                 CountDownService.countDown();
                 battle.startBattle();
-                matches.add(battle);
+                matches.add(battle.getResult());
             }
         }
 
-        public static int turnMenu(Scanner scanner) {
+        public static int readTurnChoice(Scanner scanner) {
             ConsolePrinter.printTurnMenu();
-            return readChoice(scanner, 2);
+            return readValidChoice(scanner, 2);
         }
 
-        private static int readChoice(Scanner scanner, int max) {
+        private static int readValidChoice(Scanner scanner, int max) {
             while (true) {
                 String input = scanner.nextLine().trim();
 
