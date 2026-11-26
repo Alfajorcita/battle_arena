@@ -7,6 +7,7 @@ import characters.types.Water;
 import characters.abilities.SpecialAbility;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class CharacterService {
 

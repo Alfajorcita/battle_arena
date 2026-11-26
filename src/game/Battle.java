@@ -41,10 +41,10 @@ public class Battle {
 
     public int getRound() {
         return round - 1;
-        // - 1 för att round++ är i slutet av loopen i startBattle vilket blir en runda för mycket som resultat
+
     }
 
-    public String  getComputerName() {
+    public String getComputerName() {
         return computer.getName();
     }
 
@@ -121,12 +121,12 @@ public class Battle {
 
         if (participant.isAlive()) {
             ConsolePrinter.printBattleResult(winner.getName(), name);
-            this.winner = participant;  // om användaren vinner sparas den som winnerName
+            this.winner = participant;
             SoundFX.winningSound();
         } else {
             ConsolePrinter.printBattleResult(winner.getName(), computer.getName());
             ConsolePrinter.printGameOver();
-            this.winner = opponent;  // om computer vinner sparas den som winnerName
+            this.winner = opponent;
             SoundFX.gameOverSound();
         }
     }
