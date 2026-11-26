@@ -6,6 +6,7 @@ import utils.SoundFX;
 import java.util.Random;
 import java.util.Scanner;
 import services.ComputerOpponent;
+import game.MatchResult;
 
 public class Battle {
 
@@ -15,6 +16,7 @@ public class Battle {
     private String name;
     private int round = 1;
     private Character winner;
+    private MatchResult result;
 
     public Battle(Character participant, ComputerOpponent computer, Scanner scanner, String name) {
         this.participant = participant;
@@ -46,6 +48,10 @@ public class Battle {
 
     public String getComputerName() {
         return computer.getName();
+    }
+
+    public MatchResult getResult() {
+        return result;
     }
 
     public Character chooseFirstPlayer() {
@@ -116,17 +122,30 @@ public class Battle {
     }
 
     public void finishBattle() {
-        Character opponent = computer.getCharacter();
-        Character winner = participant.isAlive() ? participant : opponent;
 
-        if (participant.isAlive()) {
-            ConsolePrinter.printBattleResult(winner.getName(), name);
-            this.winner = participant;
+        Character opponent = computer.getCharacter();
+        boolean playerWon = participant.isAlive();
+
+        this.winner = playerWon ? participant : opponent;
+
+        result = new MatchResult(
+                name,
+                participant.getName(),
+                computer.getName(),
+                opponent.getName(),
+                playerWon,
+                getRound()
+        );
+
+        ConsolePrinter.printBattleResult(
+                result.getWinnerCharacter(),
+                result.getWinner()
+        );
+
+        if (playerWon) {
             SoundFX.winningSound();
         } else {
-            ConsolePrinter.printBattleResult(winner.getName(), computer.getName());
             ConsolePrinter.printGameOver();
-            this.winner = opponent;
             SoundFX.gameOverSound();
         }
     }
