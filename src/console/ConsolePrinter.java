@@ -36,7 +36,7 @@ public class ConsolePrinter {
     }
 
     public static void dividingLine() {
-        System.out.println("------------------------------------");
+        System.out.println("-------------------------------------------");
     }
 
     public static void printGoodbye() {
@@ -151,7 +151,7 @@ public class ConsolePrinter {
             String opponentInfo = battleRound.getComputerName() + " (" + battleRound.getOpponent().getName() + ")";
 
             System.out.printf("%n%-32s %10s%n", matchHeader, roundsText); // skriver ut första raden, 32 tecken bred, rounds 10 tecken bred
-            System.out.println("-------------------------------------------");
+            ConsolePrinter.dividingLine();
             System.out.printf("%-12s %-20s %9s%n", "Player:", playerInfo, playerBadge); // skriver ut spelarens rad i tre kolumner
             System.out.printf("%-12s %-20s %9s%n", "Opponent:", opponentInfo, opponentBadge);
         }
