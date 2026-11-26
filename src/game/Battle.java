@@ -89,7 +89,8 @@ public class Battle {
     }
 
     public void playTurn(Character currentPlayer, Character defender) {
-        ConsolePrinter.printTurn(currentPlayer.getName());
+        String turnName = (currentPlayer == participant) ? name : computer.getName();
+        ConsolePrinter.printTurn(turnName);
 
         int choice = (currentPlayer == participant)
                 ? BattleManager.turnMenu(scanner)
