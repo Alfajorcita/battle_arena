@@ -2,43 +2,61 @@ package game;
 
 public class MatchResult {
 
+    private final String playerName;
+    private final String characterName;
+    private final String computerName;
+    private final String computerCharacter;
+    private final boolean playerWon;
+    private final int round;
 
-    private final String userName;
-    private final String playerCharacter;
-    private final String opponentCharacter;
-    private final String winner;
-    private final int rounds;
-
-    public MatchResult(String userName, String playerCharacter, String opponentCharacter, String winner, int rounds) {
-        this.userName = userName;
-        this.playerCharacter = playerCharacter;
-        this.opponentCharacter = opponentCharacter;
-        this.winner = winner;
-        this.rounds = rounds;
+    public MatchResult(String playerName, String characterName, String computerName, String computerCharacter, boolean playerWon, int round) {
+        this.playerName = playerName;
+        this.characterName = characterName;
+        this.computerName = computerName;
+        this.computerCharacter = computerCharacter;
+        this.playerWon = playerWon;
+        this.round = round;
+    }
+    public String getPlayerName() {
+        return playerName;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getCharacterName() {
+        return characterName;
     }
 
-    public String getPlayerCharacter() {
-        return playerCharacter;
+    public String getComputerName() {
+        return computerName;
     }
 
-    public String getOpponentCharacter() {
-        return opponentCharacter;
+    public String getComputerCharacter() {
+        return computerCharacter;
+    }
+
+    public boolean isPlayerWon() {
+        return playerWon;
+    }
+
+    public int getRound() {
+        return round;
     }
 
     public String getWinner() {
-        return winner;
+        return playerWon ? playerName : computerName;
     }
 
-    public int getRounds() {
-        return rounds;
+    public String getWinnerCharacter() {
+        return playerWon ? characterName : computerCharacter;
     }
 
-
+    public String formatResult() {
+        return playerName + " (" + characterName + ") vs "
+                + computerName + " (" + computerCharacter + ")"
+                + " | Winner: " + getWinner()
+                + " | Rounds: " + round;
+    }
 }
+
 
 
 
