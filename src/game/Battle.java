@@ -130,6 +130,29 @@ public class Battle {
         }
     }
 
+    public void sendResultToServer() {  //Lägga in slutet av startbattle Så det skickas vidare till client när spelet är slut?
+        String winner = participant.isAlive() ? getName() : getComputerName();
+
+        String matchResult = matchResult(
+                getName(),
+                getParticipant().getName(),
+                getComputerName(),
+                getOpponent().getName(),
+                winner,
+                getRound());
+
+        // Anropa Clientmetod med matchresultatet så att klienten skickar det till servern.
+    }
+
+    public static String matchResult(String playerName,String characterName,
+                                     String computerName, String computerCharacter,
+                                     String winner, int round ) {
+
+        return playerName + " (" + characterName + ") vs "
+                + computerName + " (" + computerCharacter + ")"
+                + " | Winner: " + winner
+                + " | Rounds: " + round;
+    }
 }
 
 
