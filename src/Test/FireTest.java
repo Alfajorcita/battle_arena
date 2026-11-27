@@ -14,7 +14,7 @@ public class FireTest {
 
     @BeforeEach
     void setUp(){
-        pyro = new Fire("Pyro", 100, 5, 15, SpecialAbility.FIRE_ESCAPE);
+        pyro = new Fire("Pyro", 100, 5, 15);
     }
 
     @Test

@@ -2,14 +2,15 @@ package characters.types;
 
 import characters.Character;
 import characters.abilities.SpecialAbility;
+import characters.abilities.FireAbility;
 
 public class Fire extends Character {
 
-    public Fire(String name, int hp, int minDamage, int maxDamage, SpecialAbility ability) {
+    private boolean fireEscapeActive = false;
+
+    public Fire(String name, int hp, int minDamage, int maxDamage) {
         super(name, hp, minDamage, maxDamage, SpecialAbility.FIRE_ESCAPE);
     }
-
-    private boolean fireEscapeActive = false;
 
     @Override
     public void specialAbility() {
@@ -19,25 +20,21 @@ public class Fire extends Character {
 
     @Override
     public int takeDamage(int damage) {
+
         if (fireEscapeActive) {
             fireEscapeActive = false;
 
-            int chance = random.nextInt(100);
+            int chance = random.nextInt(
+                    FireAbility.MAX_CHANCE.getValue());
 
-            if (chance < 70) {
+            if (chance < FireAbility.ESCAPE_CHANCE.getValue()) {
                 System.out.println(getName() + " escapes the attack!");
                 return getHp();
             }
-
         }
 
         return super.takeDamage(damage);
     }
-
 }
-
-
-
-
 
 
