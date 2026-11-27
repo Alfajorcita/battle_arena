@@ -8,11 +8,8 @@ public class Fire extends Character {
 
     private boolean fireEscapeActive = false;
 
-    public Fire(String name, int hp, int minDamage,
-                int maxDamage, SpecialAbility ability) {
-
-        super(name, hp, minDamage, maxDamage,
-                SpecialAbility.FIRE_ESCAPE);
+    public Fire(String name, int hp, int minDamage, int maxDamage) {
+        super(name, hp, minDamage, maxDamage, SpecialAbility.FIRE_ESCAPE);
     }
 
     @Override

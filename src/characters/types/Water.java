@@ -8,7 +8,7 @@ public class Water extends Character {
 
     private final int maxHp;
 
-    public Water(String name, int hp, int minDamage, int maxDamage, SpecialAbility ability) {
+    public Water(String name, int hp, int minDamage, int maxDamage) {
         super(name, hp, minDamage, maxDamage, SpecialAbility.HEALING_TIDE);
         this.maxHp = hp;
     }

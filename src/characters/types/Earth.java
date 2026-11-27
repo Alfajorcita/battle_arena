@@ -8,7 +8,7 @@ public class Earth extends Character {
 
     private int shield = ShieldStats.DEFAULT_SHIELD.getValue();
 
-    public Earth(String name, int hp, int minDamage, int maxDamage, SpecialAbility ability) {
+    public Earth(String name, int hp, int minDamage, int maxDamage) {
         super(name, hp, minDamage, maxDamage, SpecialAbility.EARTH_ABSORB);
     }
 
