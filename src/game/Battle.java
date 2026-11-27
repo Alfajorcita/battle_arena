@@ -151,12 +151,12 @@ public class Battle {
             ConsolePrinter.printGameOver();
             SoundFX.gameOverSound();
         }
+        sendResultToServer();
     }
 
     public void sendResultToServer() {
         String matchResult = result.formatResult();
-
-        // Anropa Clientmetod med matchresultatet så att klienten skickar det till servern.
+        network.Client.sendResult(matchResult);
     }
 
 }
