@@ -14,7 +14,7 @@ public class WaterTest {
 
     @BeforeEach
     void setup() {
-        coral = new Water("Water", 85, 4, 15, SpecialAbility.HEALING_TIDE);
+        coral = new Water("Water", 85, 4, 15);
     }
 
     @AfterEach

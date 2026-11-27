@@ -12,9 +12,8 @@ public class EarthTest {
     private Earth terra;
 
     @BeforeEach
-    void setUp(){
-        terra = new Earth("Muddy", 50, 10, 15, SpecialAbility.EARTH_ABSORB);
-
+    void setUp() {
+        terra = new Earth("Muddy", 50, 10, 15);
     }
 
     @Test
@@ -33,7 +32,7 @@ public class EarthTest {
     }
 
     @Test
-    void sheildShouldResetAfterTakingDamage(){
+    void shieldShouldResetAfterTakingDamage(){
         terra.specialAbility();
         terra.takeDamage(20); // Första attacken absorberas delvis av skölden
 
