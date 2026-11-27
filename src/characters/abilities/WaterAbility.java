@@ -1,21 +1,17 @@
 package characters.abilities;
 
 public enum WaterAbility {
-    HEALING (5,2);
+    MAX_HEAL(5),
+    MIN_HEAL(2);
 
-    private final int Max_Effect;
-    private final int Min_Effect;
+    private final int value;
 
-    WaterAbility(int Max_Effect, int Min_Effect) {
-        this.Max_Effect = Max_Effect;
-        this.Min_Effect = Min_Effect;
+    WaterAbility(int value) {
+        this.value = value;
     }
 
-    public int getMax_Effect() {
-        return Max_Effect;
-    }
-
-    public int getMin_Effect() {
-        return Min_Effect;
+    public int getValue() {
+        return value;
     }
 }
+
