@@ -4,8 +4,8 @@ public class User {
     private String userName;
 
 
-    public User(String UserName) {
-        this.userName = UserName;
+    public User(String userName) {
+        this.userName = userName;
 
     }
 

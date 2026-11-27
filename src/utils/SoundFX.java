@@ -8,15 +8,15 @@ public class SoundFX {
     public static void gameOverSound() {
 
         try {
-            File file = new File("resources/Gameover.wav");  //Skapa file-objekt som hittar ljudfilen
-            AudioInputStream audioStream =  // Läser in ljudfilen
+            File file = new File("resources/Gameover.wav");
+            AudioInputStream audioStream =
                     AudioSystem.getAudioInputStream(file);
 
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
             clip.start();
 
-            Thread.sleep(clip.getMicrosecondLength()/1000);
+            Thread.sleep(clip.getMicrosecondLength() / 1000);
 
             clip.close();
             audioStream.close();
@@ -38,7 +38,7 @@ public class SoundFX {
             clip.open(audioStream);
             clip.start();
 
-            Thread.sleep(clip.getMicrosecondLength()/1000);
+            Thread.sleep(clip.getMicrosecondLength() / 1000);
 
             clip.close();
             audioStream.close();

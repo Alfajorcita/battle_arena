@@ -1,6 +1,7 @@
 package services;
 
 import characters.Character;
+
 import java.util.Random;
 
 public class ComputerOpponent {

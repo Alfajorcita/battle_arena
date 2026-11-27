@@ -2,12 +2,11 @@ package game;
 
 import characters.Character;
 import console.ConsolePrinter;
+import services.ComputerOpponent;
 import utils.SoundFX;
 
 import java.util.Random;
 import java.util.Scanner;
-
-import services.ComputerOpponent;
 
 public class Battle {
 
@@ -27,29 +26,10 @@ public class Battle {
         this.name = name;
     }
 
-    public Character getWinner() {
-        return winner;
-    }
-
-    public Character getParticipant() {
-        return participant;
-    }
-
-    public Character getOpponent() {
-        return computer.getCharacter();
-    }
-
-    public String getName() {
-        return name;
-    }
 
     public int getRound() {
         return round - 1;
 
-    }
-
-    public String getComputerName() {
-        return computer.getName();
     }
 
     public MatchResult getResult() {
