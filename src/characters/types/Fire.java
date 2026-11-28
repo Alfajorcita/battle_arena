@@ -1,8 +1,8 @@
 package characters.types;
 
 import characters.Character;
-import characters.abilities.SpecialAbility;
 import characters.abilities.FireAbility;
+import characters.abilities.SpecialAbility;
 
 public class Fire extends Character {
 

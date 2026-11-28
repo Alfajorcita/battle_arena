@@ -1,12 +1,10 @@
-package Test;
+package test;
 
-import characters.abilities.SpecialAbility;
 import characters.types.Water;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class WaterTest {
 
@@ -15,11 +13,6 @@ public class WaterTest {
     @BeforeEach
     void setup() {
         coral = new Water("Water", 85, 4, 15);
-    }
-
-    @AfterEach
-    void tearDown() {
-        // tex rensa filer efter varje test case
     }
 
     @Test

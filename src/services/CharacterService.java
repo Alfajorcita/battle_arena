@@ -6,7 +6,6 @@ import characters.types.Fire;
 import characters.types.Water;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class CharacterService {
 

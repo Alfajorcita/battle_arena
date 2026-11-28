@@ -1,13 +1,10 @@
 package console;
 
+import characters.Character;
+import game.MatchResult;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import game.Battle;
-import services.CharacterService;
-import characters.Character;
-import services.ComputerOpponent;
-import game.MatchResult;
 
 public class ConsolePrinter {
 
@@ -32,7 +29,7 @@ public class ConsolePrinter {
         System.out.println("Enter your battle alias: ");
     }
 
-    public static String defaultName(){
+    public static String defaultName() {
         return "Player 1";
     }
 
@@ -42,10 +39,6 @@ public class ConsolePrinter {
 
     public static void printGoodbye() {
         System.out.println("Quitting game...");
-    }
-
-    public static void printInvalidChoice() {
-        System.out.println("Invalid choice. Enter 1 or 2.");
     }
 
     public static void printCharacterMenu(ArrayList<Character> characters) {
@@ -93,7 +86,7 @@ public class ConsolePrinter {
     }
 
     public static void printUserAdded(String name) {
-            System.out.println( printSeparator() + name  + " has been added" + printSeparator());
+        System.out.println(printSeparator() + name + " has been added" + printSeparator());
     }
 
     public static void printFirstPlayer(String name) {
@@ -114,7 +107,7 @@ public class ConsolePrinter {
     }
 
     public static void printSpecialChoice(String name) {
-        System.out.println(name + " chose Specialability");
+        System.out.println(name + " chose Special Ability");
     }
 
     public static void printCurrentHp(String name, int hp) {
@@ -128,27 +121,26 @@ public class ConsolePrinter {
                 " wins the battle with " + winner + "! *=*=*");
     }
 
-
     public static void printMatchHistory(List<MatchResult> matches) {
 
-    if (matches == null || matches.isEmpty()) {
-        System.out.println(RED + "No matches found!" + RESET);
-        return;
-    }
+        if (matches == null || matches.isEmpty()) {
+            System.out.println(RED + "No matches found!" + RESET);
+            return;
+        }
 
-    printLine();
+        printLine();
         System.out.println(printSeparator() + " Match History " + printSeparator());
 
         for (int i = 0; i < matches.size(); i++) {
             MatchResult result = matches.get(i);
 
-            boolean playerWon = result.isPlayerWon(); // kollar om matchens vinnare är samma objekt som spelarens karaktär
+            boolean playerWon = result.isPlayerWon();
 
-            String playerBadge = playerWon ? "WINNER" : ""; // om playerWon är true/false visar den winner eller tomt
-            String opponentBadge = !playerWon ? "WINNER" : ""; // samma som ovan med opponent
+            String playerBadge = playerWon ? "WINNER" : "";
+            String opponentBadge = !playerWon ? "WINNER" : "";
 
             String matchHeader = "MATCH " + (i + 1);
-            String roundsText = result.getRound() + " ROUNDS"; // hämtar antalet rundor
+            String roundsText = result.getRound() + " ROUNDS";
 
             String playerInfo = result.getPlayerName()
                     + " (" + result.getCharacterName() + ")";
@@ -156,14 +148,12 @@ public class ConsolePrinter {
             String opponentInfo = result.getComputerName()
                     + " (" + result.getComputerCharacter() + ")";
 
-            System.out.printf("%n%-32s %10s%n", matchHeader, roundsText); // skriver ut första raden, 32 tecken bred, rounds 10 tecken bred
+            System.out.printf("%n%-32s %10s%n", matchHeader, roundsText);
             dividingLine();
-            System.out.printf("%-12s %-20s %9s%n", "Player:", playerInfo, playerBadge); // skriver ut spelarens rad i tre kolumner
+            System.out.printf("%-12s %-20s %9s%n", "Player:", playerInfo, playerBadge);
             System.out.printf("%-12s %-20s %9s%n", "Opponent:", opponentInfo, opponentBadge);
         }
         printLine();
-
-
 
 
     }

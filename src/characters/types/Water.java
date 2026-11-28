@@ -15,8 +15,8 @@ public class Water extends Character {
 
     @Override
     public void specialAbility() {
-        int healAmount = random.nextInt(WaterAbility.HEALING.getMin_Effect(),
-                WaterAbility.HEALING.getMax_Effect() + 1);
+        int healAmount = random.nextInt(WaterAbility.MIN_HEAL.getValue(),
+                WaterAbility.MAX_HEAL.getValue() + 1);
 
         if (getHp() + healAmount > maxHp) {
             healAmount = maxHp - getHp();

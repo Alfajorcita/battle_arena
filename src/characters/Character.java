@@ -49,8 +49,6 @@ public abstract class Character implements SpecialAbilityUser {
         return damage;
     }
 
-    public abstract void specialAbility();
-
     public boolean isAlive() {
         return hp > MIN_HP;
     }

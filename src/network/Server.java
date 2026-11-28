@@ -21,14 +21,14 @@ public class Server {
             while (true) {
                 System.out.println("Waiting for next client");
                 try (Socket client = serverSocket.accept()) {
-                    BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(client.getInputStream()));  // tar emot text från klienten
-                    PrintWriter printWriter = new PrintWriter(client.getOutputStream(), true);  // skrivare för att skicka svar till klienten
+                    BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(client.getInputStream()));
+                    PrintWriter printWriter = new PrintWriter(client.getOutputStream(), true);
                     System.out.println("Client connected");
                     String line;
-                    while ((line = bufferedReader.readLine()) != null) { // läser in text från klienten rad för rad så länge anslutningen är öppen
+                    while ((line = bufferedReader.readLine()) != null) {
                         if (line.equalsIgnoreCase("QUIT")) {
-                            System.out.println("Client disconnected.");  // loggar att klienten kopplar ner
-                            break;  // klientens loop stängs och serven väntar på nästa klient
+                            System.out.println("Client disconnected.");
+                            break;
                         }
                         Files.writeString(
                                 file,
@@ -36,13 +36,13 @@ public class Server {
                                 StandardOpenOption.CREATE,
                                 StandardOpenOption.APPEND
                         );
-                        printWriter.println("Saved to file: " + line);  // skickar bekräftelse till klienten
+                        printWriter.println("Saved to file: " + line);
                     }
                 } catch (IOException e) {
                     System.out.println("Server error " + e.getMessage());
                 }
             }
-        }catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }

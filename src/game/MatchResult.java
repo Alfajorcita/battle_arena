@@ -17,6 +17,7 @@ public class MatchResult {
         this.playerWon = playerWon;
         this.round = round;
     }
+
     public String getPlayerName() {
         return playerName;
     }

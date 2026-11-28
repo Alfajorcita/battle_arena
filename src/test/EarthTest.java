@@ -1,10 +1,10 @@
-package Test;
+package test;
 
+import characters.abilities.EarthAbility;
 import characters.types.Earth;
-import characters.abilities.ShieldStats;
-import characters.abilities.SpecialAbility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EarthTest {
@@ -17,7 +17,7 @@ public class EarthTest {
     }
 
     @Test
-    void specialAbilityShouldReduceIncomingDamageCorrectly(){
+    void specialAbilityShouldReduceIncomingDamageCorrectly() {
         int startHp = terra.getHp();
         int incomingDamage = 20;
 
@@ -25,21 +25,21 @@ public class EarthTest {
         terra.takeDamage(incomingDamage);
 
         int actualDamage = startHp - terra.getHp();
-        int minExpectedDamage = incomingDamage - ShieldStats.MAX_DEFEND.getValue(); // 20 - 10 = 10
-        int maxExpectedDamage = incomingDamage - ShieldStats.MIN_DEFEND.getValue(); // 20 - 5 = 15
+        int minExpectedDamage = incomingDamage - EarthAbility.MAX_DEFEND.getValue();
+        int maxExpectedDamage = incomingDamage - EarthAbility.MIN_DEFEND.getValue();
 
         assertTrue(actualDamage >= minExpectedDamage && actualDamage <= maxExpectedDamage);
     }
 
     @Test
-    void shieldShouldResetAfterTakingDamage(){
+    void shieldShouldResetAfterTakingDamage() {
         terra.specialAbility();
-        terra.takeDamage(20); // Första attacken absorberas delvis av skölden
+        terra.takeDamage(20);
 
         int hpAfterFirstHit = terra.getHp();
         int secondAttackDamage = 10;
 
-        terra.takeDamage(secondAttackDamage); // Andra attacken ska ge full skada
+        terra.takeDamage(secondAttackDamage);
 
         assertEquals(hpAfterFirstHit - secondAttackDamage, terra.getHp());
     }
@@ -49,10 +49,10 @@ public class EarthTest {
     void takeDamageShouldNotHealWhenShieldIsGreaterThanDamage() {
         int startHp = terra.getHp();
 
-        terra.specialAbility(); // Ger minst 5 i sköld
-        terra.takeDamage(2);    // Skadan är lägre än skölden
+        terra.specialAbility();
+        terra.takeDamage(2);
 
-        // Kontrollera att HP inte har ökat (actualDamage blev 0)
+
         assertEquals(startHp, terra.getHp());
     }
 

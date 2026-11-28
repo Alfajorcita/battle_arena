@@ -1,12 +1,12 @@
 package characters.types;
 
 import characters.Character;
-import characters.abilities.ShieldStats;
+import characters.abilities.EarthAbility;
 import characters.abilities.SpecialAbility;
 
 public class Earth extends Character {
 
-    private int shield = ShieldStats.DEFAULT_SHIELD.getValue();
+    private int shield = EarthAbility.DEFAULT_SHIELD.getValue();
 
     public Earth(String name, int hp, int minDamage, int maxDamage) {
         super(name, hp, minDamage, maxDamage, SpecialAbility.EARTH_ABSORB);
@@ -14,8 +14,8 @@ public class Earth extends Character {
 
     @Override
     public void specialAbility() {
-        int min = ShieldStats.MIN_DEFEND.getValue();
-        int max = ShieldStats.MAX_DEFEND.getValue();
+        int min = EarthAbility.MIN_DEFEND.getValue();
+        int max = EarthAbility.MAX_DEFEND.getValue();
 
         int defend = random.nextInt(min, max + 1);
         this.shield = defend;
@@ -26,8 +26,8 @@ public class Earth extends Character {
     @Override
     public int takeDamage(int damage) {
         int actualDamage = damage - shield;
-        if (actualDamage < ShieldStats.DEFAULT_SHIELD.getValue()) {
-            actualDamage = ShieldStats.DEFAULT_SHIELD.getValue();
+        if (actualDamage < EarthAbility.DEFAULT_SHIELD.getValue()) {
+            actualDamage = EarthAbility.DEFAULT_SHIELD.getValue();
         }
         shield = 0;
         return super.takeDamage(actualDamage);

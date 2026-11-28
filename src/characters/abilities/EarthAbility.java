@@ -1,6 +1,6 @@
 package characters.abilities;
 
-public enum ShieldStats {
+public enum EarthAbility {
 
     DEFAULT_SHIELD(0),
     MIN_DEFEND(5),
@@ -8,7 +8,7 @@ public enum ShieldStats {
 
     private final int value;
 
-    ShieldStats(int value) {
+    EarthAbility(int value) {
         this.value = value;
     }
 
