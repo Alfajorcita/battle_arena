@@ -72,6 +72,6 @@ During the development of this project, our team focused on writing clean, modul
 
 ## Contributors
 
-* [Laura Qüesta]([https://github.com](https://github.com/Alfajorcita))
-* [Karolina Huang]([https://github.com](https://github.com/karolinarh))
-* [Lovisa Stålnacke]([https://github.com](https://github.com/LovisaStalnacke))
+* [Laura Qüesta](https://github.com/Alfajorcita)
+* [Karolina Huang](https://github.com/karolinarh)
+* [Lovisa Stålnacke](https://github.com/LovisaStalnacke)
